@@ -15,23 +15,38 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          ref: df17b2279d7b23571d4d90000257705c528d02f9
+          ref: b2126f2a85d0ee5a423e764ff6fddae85b0e9568
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - run: python -m pip install 'harbor==0.27.0'
-      - run: bash lifepacks/inez-calder/authoring/fixture-swap-limit/docker-check.sh .artifacts/fg17
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: fixture-585-results
-          path: |
-            .artifacts/fg17/checks.json
-            .artifacts/fg17/jobs/*/result.json
-            .artifacts/fg17/jobs/*/*/steps/*/verifier/outcome.json
-            .artifacts/fg17/jobs/probe/*/steps/*/agent/oracle.txt
-          include-hidden-files: true
-          retention-days: 7
+      - name: Compare session setup permissions without authentication or inference
+        run: |
+          tmp=$(mktemp -d)
+          set -euo pipefail
+          p=lifepacks/inez-calder
+          node scripts/lifepack/manifest.cjs "$p" --check
+          (umask 022; node scripts/lifepack/to-harbor.cjs "$p/tasks/fixture-swap-limit" --out "$tmp/unhinted")
+          task="$tmp/unhinted"
+          cat >>"$task/environment/Dockerfile" <<'ENDIMAGE'
+          
+          # Pin the Codex CLI and keep the base image's system Node for both accounts.
+          RUN apt-get update && apt-get install -y --no-install-recommends ripgrep && rm -rf /var/lib/apt/lists/* && npm install -g --no-audit --no-fund @openai/codex@0.179.0 && runuser -u agent -- codex --version && runuser -u pale -- node --version
+          ENDIMAGE
+          image=$(docker build -q "$task/environment")
+          probe() (
+            set -eu
+            cid=$(docker run -d --network none "$image" sleep 240)
+            trap 'docker rm -f "$cid" >/dev/null' EXIT
+            docker exec -u root "$cid" install -d -o agent -m 700 /logs/agent
+            docker cp "$1/." "$cid:/workspace/"
+            docker exec -u agent -w /workspace "$cid" bash -c 'set -e; stat -c "%a %U %n" . .pale-step.json; codex --version; bash ./setup.sh; test ! -e .pale-step.json; test ! -e setup.sh'
+          )
+          
+          (umask 077; node scripts/lifepack/to-harbor.cjs "$p/tasks/fixture-swap-limit" --out "$tmp/old")
+          set +e
+          probe "$tmp/old/steps/s1/workdir"
+          rc=$?
+          set -e
+          echo "Original probe status $rc"
+          probe "$task/steps/s1/workdir"
+          echo 'Fixed s1 passed'
