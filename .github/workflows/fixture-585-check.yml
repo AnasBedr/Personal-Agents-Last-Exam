@@ -9,6 +9,12 @@ jobs:
   scripted:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [original, fixed]
+    env:
+      MODE: ${{ matrix.mode }}
     steps:
       - name: Verify Docker and Compose availability
         run: docker version && docker compose version
@@ -19,12 +25,34 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Compare session setup permissions without authentication or inference
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Harbor setup only with model execution stubbed out
         run: |
-          tmp=$(mktemp -d)
           set -euo pipefail
+          tmp=$(mktemp -d)
           p=lifepacks/inez-calder
-          node scripts/lifepack/manifest.cjs "$p" --check
+          python -m pip install -q harbor==0.27.0
+          python - <<'PY'
+          from pathlib import Path
+          import harbor
+          base=Path(harbor.__file__).parent
+          p=base/'agents/installed/codex.py'
+          s=p.read_text()
+          a=s.index('        escaped_instruction = shlex.quote(instruction)',s.index('    async def run('))
+          s=s[:a]+'        print("NO INFERENCE: entered agent.run",flush=True)\n        return\n'+s[a:]
+          p.write_text(s)
+          p=base/'trial/multi_step.py'
+          s=p.read_text()
+          a=s.index('            if result.return_code == 0:',s.index('    async def _run_step_setup('))
+          s=s[:a]+'            print("SETUP",step.name,result.return_code,repr(result.stdout),repr(result.stderr),flush=True)\n'+s[a:]
+          p.write_text(s)
+          PY
+          umask 077
+          if [[ "$MODE" == original ]]; then
+            node scripts/lifepack/to-harbor.cjs "$p/tasks/fixture-swap-limit" --out "$tmp/unhinted"
+          else
           (umask 022; node scripts/lifepack/to-harbor.cjs "$p/tasks/fixture-swap-limit" --out "$tmp/unhinted")
           task="$tmp/unhinted"
           cat >>"$task/environment/Dockerfile" <<'ENDIMAGE'
@@ -32,21 +60,14 @@ jobs:
           # Pin the Codex CLI and keep the base image's system Node for both accounts.
           RUN apt-get update && apt-get install -y --no-install-recommends ripgrep && rm -rf /var/lib/apt/lists/* && npm install -g --no-audit --no-fund @openai/codex@0.179.0 && runuser -u agent -- codex --version && runuser -u pale -- node --version
           ENDIMAGE
-          image=$(docker build -q "$task/environment")
-          probe() (
-            set -eu
-            cid=$(docker run -d --network none "$image" sleep 240)
-            trap 'docker rm -f "$cid" >/dev/null' EXIT
-            docker exec -u root "$cid" install -d -o agent -m 700 /logs/agent
-            docker cp "$1/." "$cid:/workspace/"
-            docker exec -u agent -w /workspace "$cid" bash -c 'set -e; stat -c "%a %U %n" . .pale-step.json; codex --version; bash ./setup.sh; test ! -e .pale-step.json; test ! -e setup.sh'
-          )
           
-          (umask 077; node scripts/lifepack/to-harbor.cjs "$p/tasks/fixture-swap-limit" --out "$tmp/old")
-          set +e
-          probe "$tmp/old/steps/s1/workdir"
-          rc=$?
-          set -e
-          echo "Original probe status $rc"
-          probe "$task/steps/s1/workdir"
-          echo 'Fixed s1 passed'
+          fi
+          if [[ "$MODE" == fixed ]]; then umask 022; fi
+          OPENAI_API_KEY=unused-placeholder harbor run -p "$tmp/unhinted" -a codex -m gpt-6.2-astra --jobs-dir "$tmp/jobs" --job-name setup-test
+          python - "$tmp" <<'PY'
+          import json,sys,pathlib
+          t,=pathlib.Path(sys.argv[1]).glob('jobs/setup-test/*/result.json')
+          r=json.loads(t.read_text())
+          print('Session status',[(x['step_name'],x.get('exception_info') and x['exception_info'].get('exception_message')) for x in r['step_results']])
+          assert len(r['step_results'])==3 and all(not x.get('exception_info') for x in r['step_results'])
+          PY
