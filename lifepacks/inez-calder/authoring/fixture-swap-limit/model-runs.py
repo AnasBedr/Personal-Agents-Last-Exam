@@ -53,7 +53,7 @@ for name in runs:
     check(result.returncode==0 and len(paths)==1,'Inspect job artifacts. Batch stopped. Preserve every attempt.')
     steps=paths[0]
     trial=read(steps.parent/'result.json')
-    check(not trial.get('exception_info'),'Trial exception. Retain evidence and review before restarting.')
+    check(not trial.get('exception_info') and not any(s.get('exception_info') for s in trial.get('step_results') or []) and trial.get('reward_valid') is not False,'Trial exception. Retain evidence and review before restarting.')
     outcomes=[read(steps/f's{i}/verifier/outcome.json') for i in [1,2,3]]
     final=outcomes[-1]
     entry.update(status='completed',score=final['score'],passed=final['pass'],step_scores=[o['score'] for o in outcomes],trace=str(steps),cost_review='Inspect provider billing and step usage before reporting.')

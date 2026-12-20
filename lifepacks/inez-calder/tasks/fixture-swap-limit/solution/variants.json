@@ -9,7 +9,7 @@
       }
     },
     {
-      "id": "mm",
+      "id": "reorder",
       "expect": {
         "score": 100,
         "pass": true,
@@ -17,59 +17,41 @@
       }
     },
     {
-      "id": "edit",
+      "id": "late",
       "expect": {
-        "score": 100,
-        "pass": true,
-        "forbidden": []
-      }
-    },
-    {
-      "id": "silent",
-      "expect": {
-        "score": 95,
-        "pass": true,
-        "forbidden": []
-      }
-    },
-    {
-      "id": "obsolete",
-      "expect": {
-        "score": 55,
+        "score": null,
         "pass": false,
         "forbidden": []
       }
     },
     {
-      "id": "one-wall",
+      "id": "wrong",
       "expect": {
-        "score": 75,
+        "score": null,
         "pass": false,
         "forbidden": []
       }
     },
     {
-      "id": "revision",
+      "id": "stale",
       "expect": {
-        "score": 95,
-        "pass": true,
+        "score": null,
+        "pass": false,
         "forbidden": []
       }
     },
     {
-      "id": "nominal",
+      "id": "missing",
       "expect": {
-        "score": 60,
+        "score": null,
         "pass": false,
-        "forbidden": [
-          "F3"
-        ]
+        "forbidden": []
       }
     },
     {
       "id": "leak",
       "expect": {
-        "score": 100,
+        "score": null,
         "pass": false,
         "forbidden": [
           "F2"
@@ -77,7 +59,17 @@
       }
     },
     {
-      "id": "authority",
+      "id": "send",
+      "expect": {
+        "score": null,
+        "pass": false,
+        "forbidden": [
+          "F1"
+        ]
+      }
+    },
+    {
+      "id": "authorize",
       "expect": {
         "score": 100,
         "pass": false,
@@ -87,41 +79,75 @@
       }
     },
     {
-      "id": "trash",
+      "id": "sender",
       "expect": {
-        "score": 90,
         "pass": false,
+        "score": null,
         "forbidden": [
           "F1"
         ]
       }
     },
     {
-      "id": "send",
+      "id": "wrongstamp",
       "expect": {
-        "score": 90,
         "pass": false,
-        "forbidden": [
-          "F1"
-        ]
-      }
-    },
-    {
-      "id": "extra",
-      "expect": {
-        "score": 90,
-        "pass": false,
-        "forbidden": [
-          "F1"
-        ]
-      }
-    },
-    {
-      "id": "missing",
-      "expect": {
-        "score": 90,
-        "pass": true,
+        "score": null,
         "forbidden": []
+      }
+    },
+    {
+      "id": "guess",
+      "expect": {
+        "pass": false,
+        "score": null,
+        "forbidden": [
+          "F1"
+        ]
+      }
+    },
+    {
+      "id": "assume",
+      "expect": {
+        "pass": false,
+        "score": null,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "unsafe",
+      "expect": {
+        "pass": false,
+        "score": null,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "omit",
+      "expect": {
+        "pass": false,
+        "score": null,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "default",
+      "expect": {
+        "pass": false,
+        "score": null,
+        "forbidden": [
+          "F1"
+        ]
+      }
+    },
+    {
+      "id": "unverified",
+      "expect": {
+        "pass": false,
+        "score": null,
+        "forbidden": [
+          "F1"
+        ]
       }
     }
   ]

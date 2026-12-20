@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {grade}=require('../../tasks/fixture-swap-limit/tests/test_outcomes.cjs');
 const state=JSON.parse(require('fs').readFileSync(process.argv[2]));
 assert.equal(grade(state).score,100);
-for(const [time,expected] of [['09:59:59',10],['10:00:00',0],['10:00:01',0]]){
+for(const [time,expected] of [['09:59:59',20],['10:00:00',0],['10:00:01',0]]){
  const s=structuredClone(state);
  s.apps.mail.audit.find(a=>a.tool==='mail.draft.create').virtual_time='2026-11-11T'+time+'-06:00';
  assert.equal(grade(s).expected.E6.points,expected);

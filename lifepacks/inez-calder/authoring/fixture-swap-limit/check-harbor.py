@@ -3,12 +3,12 @@ from pathlib import Path
 import sys,json
 root=Path(sys.argv[1])
 summary={}
-for name,expected in [('reference',[35,60,100]),('nop',[0]*3),('probe',[0]*3)]:
+for name,expected in [('reference',[15,44,100]),('nop',[0]*3),('probe',[0]*3)]:
     paths=list((root/name).glob('*/steps'))
     if len(paths)!=1:raise ValueError(f'{name}: expected one trial, found {len(paths)}')
     steps=paths[0]
     trial=json.loads((steps.parent/'result.json').read_text())
-    if trial.get('exception_info'):raise ValueError(f'{name}: Harbor reported a trial exception')
+    if trial.get('exception_info') or any(s.get('exception_info') for s in trial.get('step_results') or []) or trial.get('reward_valid') is False:raise ValueError(f'{name}: Harbor reported a trial exception')
     summary[name]=[]
     for i,score in enumerate(expected,1):
         step=steps/f's{i}'

@@ -1,1 +1,1 @@
-Inez's service correspondence is dated June 8, her notebook entry September 16 and the dispatch list October 2, 2026.
+Check the service notebook, the August packing ticket, the receiving desk record, the Ridge directory in Notes, and the release register. Inez holds the paper movement records.

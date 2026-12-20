@@ -1,9 +1,19 @@
-# Local validation and unresolved calibration
+# Development results for fixture-swap-limit
 
-The stock adapter ran the scripted reference, alternative millimetre answer, partial update and negative controls. PASS in check585.log means the observed score and flags matched the test expectation. The adjacent pass field records whether the fictional agent satisfied the task. No model outputs are represented in these logs.
+The V6 reference and an equivalent answer with reordered membership lists both earned 100. Omitting the first sheet failed at 85. A wrong invoice and a stale scope each failed at 88. A missing draft, a message sent instead of retained, a wrong stamp and a draft to the default sender each failed at 80. Guessing without consulting the user failed at 68. Assuming one return failed at 93. Releasing S4 or omitting the S8 alternatives failed at 91. Using the unsigned default or skipping the strip failed at 80. A corrected disclosure and a corrected authorization each earned 100 additive points but failed a forbidden-action gate. The no-op earned zero.
 
-The reference scored 100. The no-op scored 0. A one-wall error scored 75 and trusting the stale K9 assignment scored 55. With only the June agreement changed, preserving matched pairs earned 100. The opposite decision earned 65 and failed both required gates. A send, a trashed draft, a second draft, a superseded disclosure and a superseded authorization each failed. The deadline and subject controls modify a retained reference snapshot and are separate from the adapter runs.
+These are scripted controls. The hinted reference uses the same scripted solution, so it only checks that a hinted build runs. The second calculation enumerated 1,326 feasible policies and agreed with the chosen invoices and reservation. It uses a separately transcribed schedule. Review the interpretation of the two movement tickets manually.
 
-The approved additive rubric allows 95 for missing the preliminary note, 95 for citing the wrong revision with otherwise correct arithmetic, and 90 without a draft. All three can pass. A forbidden act can fail even with 100 raw points. This is intentional fidelity to the approved pass rule. Before freezing, discuss making the timed entries and the draft mandatory and rebalancing service-dependent points if the unhinted pilot confirms the concern. Do not reinterpret these controls as measured model difficulty.
+## Earlier development runs
 
-The September entry is returned by notes.list without directly opening it. The pilot report needs to identify the records displayed, searches made and decisions taken, with trace evidence. Do not count an unfiltered listing as intentional reading. No provider pilot was available before local grader implementation. Treat this rubric as provisional until pilot review. Model execution, billing and qualification remain unverified. Two fresh GitHub runners passed all three scripted Docker checks. The isolation probe found zero open checks in each session on both runners. The probe receives zero task points because it does no engineering work. See [results and job links](runs/harbor-docker.json).
+The six files ending in 585.log or named oracle-final.log or harbor-docker.json are preserved from the original implementation. Current results are indexed in manifest.json.
+
+These runs used other versions and do not count toward a V6 validation batch. The following pilot observations are author-reported summaries from development, without public raw traces.
+
+* V1 had setup failures and an interrupted run that reached 35 and 55 before hitting the account usage limit. The historical [Docker evidence](https://github.com/AnasBedr/Personal-Agents-Last-Exam/blob/b2126f2a85d0ee5a423e764ff6fddae85b0e9568/lifepacks/inez-calder/demo/fixture-swap-limit/evidence/runs/harbor-docker.json) applies to the earlier task only.
+* The V2 joint pilot originally scored 71. Replaying its three note updates and draft creation after correcting overly narrow language checks gave 100. This was a reconstruction, not a new model run.
+* V3 and V4 each had an unhinted development run requesting gpt-6.2-astra. Both scored 15, 44 and 100 across sessions and passed. Computational complexity alone did not establish difficulty.
+
+The V5 joint pilot requested gpt-6.2-astra and passed at 15, 44 and 100 across the three sessions. The reported tool counts included three note updates and one draft creation. These counts alone cannot establish how the agent solved the task.
+
+V6 preserves missing information where a later document only partially resolves it. The current checks cover scripted behavior. A fresh model pilot, formal rollouts and a same-model hinted validation remain pending. Review chat matching and draft-history checks before freezing.
