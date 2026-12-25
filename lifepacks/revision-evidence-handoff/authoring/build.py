@@ -7,10 +7,13 @@ parser=argparse.ArgumentParser()
 parser.add_argument('out',type=Path)
 parser.add_argument('--paired',action='store_true')
 parser.add_argument('--hinted',action='store_true')
+parser.add_argument('--probe',action='store_true')
 args=parser.parse_args()
 out=args.out.resolve()
 task=p/'tasks'/p.name
-subprocess.run(['node',repo/'scripts/lifepack/to-harbor.cjs',task,'--out',out],check=True)
+if args.probe and (args.paired or args.hinted):
+ parser.error('--probe is a separate base-history isolation build')
+subprocess.run(['node',repo/'scripts/lifepack/to-harbor.cjs',task,'--out',out]+(['--probe'] if args.probe else []),check=True)
 def save(path,data):
  path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 def digest(path):
