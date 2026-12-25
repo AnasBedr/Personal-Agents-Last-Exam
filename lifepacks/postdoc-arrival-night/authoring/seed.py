@@ -70,7 +70,7 @@ key['read_by']=['person-sam']
 events=[('flight','mail',flight),('rates','mail',rates),('key','messages',key)]
 for i,k,row in events:
  if k=='mail':row['read']=False
- put(C/f'events/{i}.json',dict(event_id='evt-'+i,at=row['received_at'],operation='mail.deliver' if k=='mail' else 'messages.upsert',payload=row))
+ put(C/f'events/{i}.json',dict(event_id='evt-pan583-c4b2-'+i,at=row['received_at'],operation='mail.deliver' if k=='mail' else 'messages.upsert',payload=row))
 for a in accounts:
  k=a['app_id'];seed=read(E/k/'seed.json')
  data={'mail':mail,'messages':messages,'contacts':contacts,'notes':notes,'calendar':[event('evt-badge','Badge appointment',stamp('2026-10-22',9),stamp('2026-10-22',10),'East Hall')]}[k]
