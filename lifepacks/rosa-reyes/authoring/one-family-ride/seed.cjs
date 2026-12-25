@@ -262,7 +262,7 @@ for (const [id, operation, payload] of [
   ['notice', 'mail.deliver', notice],
   ['question', 'messages.upsert', nico],
 ])
-  save(T + 'context/events/' + id + '.json', { event_id: id, operation, payload, at });
+  save(T + 'context/events/' + id + '.json', { event_id: 'ofr584-d28a-' + id, operation, payload, at });
 const all = [...msgs, ...letters, ...notes, ...tasks, ...events];
 const past = all
   .map((r) => r.created_at || r.received_at || r.start)

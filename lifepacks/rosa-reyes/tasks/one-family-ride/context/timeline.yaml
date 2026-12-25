@@ -15,11 +15,11 @@ sessions:
     opened_by: user
     opening: script:s3-open
 events:
-  - id: notice
+  - id: ofr584-d28a-notice
     at: 2026-10-14T09:15:00-05:00
     app: mail
     payload: events/notice.json
-  - id: question
+  - id: ofr584-d28a-question
     at: 2026-10-14T09:15:00-05:00
     app: messages
     payload: events/question.json

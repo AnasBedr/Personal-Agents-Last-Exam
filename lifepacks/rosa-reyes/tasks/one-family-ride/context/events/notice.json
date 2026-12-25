@@ -1,5 +1,5 @@
 {
-  "event_id": "notice",
+  "event_id": "ofr584-d28a-notice",
   "operation": "mail.deliver",
   "payload": {
     "id": "notice",
