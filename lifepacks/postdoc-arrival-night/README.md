@@ -46,3 +46,54 @@ node lifepacks/postdoc-arrival-night/authoring/grader-checks.cjs RUN_DIR/collect
 The reference snapshot must be from a successful base replay. The mutation checks use isolated copies. They cover the check-in date and clock, contradictory choices, wrong amounts, URLs, draft recipients, deadline, UTC handling and missing evidence. No model credentials are used.
 
 Use `python3 lifepacks/postdoc-arrival-night/authoring/seed.py` only when regenerating the synthetic workspace from the pinned example. It overwrites the package seeds, bindings, policies and history. After deliberate source edits, review changes and regenerate the manifest with `node scripts/lifepack/manifest.cjs lifepacks/postdoc-arrival-night`. A fresh local-run invocation initializes a clean workspace for each independent trial.
+
+## Docker smoke and formal validation runner (pending reviewer go-ahead)
+
+The official Dec 1 roster lists GPT 6.2 Astra, GPT 6 Astra, Claude Opus 5.5, Claude Fable 5/5.1 and Gemini 4 Argon. An accepted task needs independent unhinted failures (mean below 50%; below 30% for flagship) plus a separate hinted 100% pass from the same listed model. The approved plan here specifies five unhinted rollouts, not just the current minimum of one.
+
+Before qualification, confirm with the maintainer that the three development adaptations documented above are acceptable. The dedicated conversation-search PR #519 is still open as last checked 25 December 2026; do not silently swap to an unmerged adapter. Confirm that synthetic task data may be sent to the chosen provider and that the exact eligible model, agent backend and budget are authorized. Verify the current roster before the run. A scripted oracle is never a model evaluation.
+
+On a Docker-enabled Linux/Cloud Shell with the package source and the tested pinned runtime, install the pinned runner in a separate environment (Python 3.13 is the repository's Harbor smoke CI pin):
+
+```bash
+python3 -m venv .venv-pale
+source .venv-pale/bin/activate
+python -m pip install 'harbor==0.27.0'
+docker info
+# No provider credentials or model spending needed:
+bash lifepacks/postdoc-arrival-night/authoring/formal-validation.sh smoke
+```
+
+The smoke command verifies all three session artifacts, base and paired reference, no-op, hinted feasibility with the reference and an actual Docker isolation probe on the instrumented build. It stops on infrastructure errors. The paired case is a development control, not part of the qualifying five-run batch.
+
+After the reviewer approves the overlays and the user has authorized model charges, set the provider credentials privately (never in committed evidence), record the exact backend/model version, reasoning configuration and resource budget (including an enforced provider spend cap) and then run this **example only** with a supported authorized agent/model combination:
+
+```bash
+# Example roster entry; verify backend compatibility and credentials first.
+export PALE_MODEL=gemini-4-argon
+export PALE_AGENT=gemini-cli
+export PALE_MODEL_REVISION='REPLACE with provider revision or documented exact pinned ID'
+export PALE_AGENT_VERSION='REPLACE with exact backend version'
+export PALE_AGENT_CONFIG='REPLACE with frozen configuration and reasoning settings'
+export PALE_BUDGET='REPLACE with actual time, token and provider budget cap'
+export PALE_REVIEWED_OVERLAY=YES # only after reviewer confirmation
+export PALE_AUTHORIZED_SPEND=YES # only after user authorizes provider charges
+bash lifepacks/postdoc-arrival-night/authoring/formal-validation.sh qualify
+```
+
+### Optional Codex account authentication
+
+For an authorized ChatGPT account with Codex entitlement, the Harbor 0.27.0 Codex adapter supports native authentication without an API key. On your own Cloud Shell with the Codex CLI installed, sign in privately:
+
+```bash
+codex login --device-auth
+export PALE_AGENT=codex
+export PALE_MODEL=gpt-6.2-astra
+export PALE_CODEX_AUTH=1
+# Optional only if using a nondefault credential file outside this repository:
+# export CODEX_AUTH_JSON_PATH=/secure/private/auth.json
+```
+
+Supply the same approved, frozen metadata and permission flags from the example above before invoking qualification. The runner verifies only that the credential file exists and is readable; it sets `CODEX_FORCE_AUTH_JSON=1` and records the authentication mode, never the credential bytes or path. A Plus subscription does **not** guarantee that a listed evaluation model is available or that sufficient quota remains. Check the exact model, backend compatibility and user-authorized account usage first; if the provider rejects the model or quota, retain the infrastructure error instead of counting it as an unhinted failure.
+
+Keep the generated batch directory private. It retains full Harbor jobs, outcomes, trajectory artifacts, source diff, build records, every attempt's exit status, and a separate threshold summary. Independently review every result for valid reward, no infrastructure fault, all three sessions, same frozen agent/model, actual resource usage, and complete trajectories. Record seeds when the backend exposes them, otherwise state that they were unavailable. Record missing cost values as unavailable, never zero. Do not cherry-pick passing infrastructure retries or unhinted failures. Do not publish secrets or raw authentication configuration; submit only sanitized evidence and the actual observed count. The script's threshold report is not in itself maintainer acceptance.
