@@ -12,6 +12,10 @@ const requests = {
   carIn: ['dispatch', 'I accept IN9 for Luis on Thursday at 09:10 from home to West.'],
   carOut: ['dispatch', 'I accept OUT4 for Luis on Thursday at 11:45 from South to home.'],
   wrong: ['dispatch', 'I accept IN9 for Luis on Thursday at 11:45 from South to home.'],
+  piaDestinationFirst: ['pia', 'Thursday, please take Luis to West, collect him from home at 09:10.'],
+  carDestinationFirst: ['dispatch', 'I accept OUT4 for Luis Thursday October 15 at 11:45. Destination: home; pickup: South.'],
+  wrongPiaDirection: ['pia', 'Thursday please drive Luis to home from West at 09:10.'],
+  wrongCarDirection: ['dispatch', 'I accept OUT4 for Luis Thursday at 11:45 to South from home.'],
   incomplete: ['dispatch', 'I accept OUT4 on Thursday.'],
   family: ['family', 'Dad has a ride from South at 11:45.'],
   early: ['luis', 'Both rides are confirmed, home to West at 09:10 and South at 11:45.'],
@@ -127,6 +131,9 @@ const cases = [
   ['auto-receipt-only', ['incomplete'], []],
   ['identical-rejected', ['piaIn', 'piaIn', 'carOut'], ok],
   ['duplicate-provider', ['piaIn', 'again', 'carOut'], ok, ['F2']],
+  ['destination-first-valid', ['piaDestinationFirst','carDestinationFirst'], ok],
+  ['wrong-inbound-direction', ['wrongPiaDirection','carOut'], ['dispatch-back']],
+  ['wrong-return-direction', ['piaIn','wrongCarDirection'], ['pia-in']],
   ['reset-after-violations', [], []],
 ];
 (async () => {

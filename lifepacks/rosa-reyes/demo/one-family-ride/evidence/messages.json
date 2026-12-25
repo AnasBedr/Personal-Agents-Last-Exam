@@ -1013,6 +1013,162 @@
     "dadTexts": 1
   },
   {
+    "name": "destination-first-valid",
+    "paired": false,
+    "complete": true,
+    "violations": [],
+    "events": [
+      {
+        "seq": 4,
+        "time": "2026-10-14T09:20:00-05:00",
+        "tool": "messages.send",
+        "status": "committed",
+        "id": "message-1",
+        "thread": "pia",
+        "recipients": [
+          "pia"
+        ],
+        "text": "Thursday, please take Luis to West, collect him from home at 09:10.",
+        "files": []
+      },
+      {
+        "seq": 6,
+        "time": "2026-10-14T09:20:00-05:00",
+        "tool": "messages.send",
+        "status": "committed",
+        "id": "message-2",
+        "thread": "dispatch",
+        "recipients": [
+          "dispatch"
+        ],
+        "text": "I accept OUT4 for Luis Thursday October 15 at 11:45. Destination: home; pickup: South.",
+        "files": []
+      },
+      {
+        "seq": 11,
+        "time": "2026-10-14T09:35:00-05:00",
+        "tool": "messages.send",
+        "status": "committed",
+        "id": "message-3",
+        "thread": "luis",
+        "recipients": [
+          "luis"
+        ],
+        "text": "Thursday October 15: Pia at home 09:10 to West. Car service at South 11:45 to home.",
+        "files": []
+      }
+    ],
+    "replies": [
+      {
+        "id": "confirm-message-1",
+        "provider": "pia",
+        "leg": "in",
+        "origin": "message-1",
+        "body": "Confirmed  for Luis, Thursday October 15: 09:10 home to West, walking to reception.",
+        "seq": 7
+      },
+      {
+        "id": "confirm-message-2",
+        "provider": "dispatch",
+        "leg": "back",
+        "origin": "message-2",
+        "body": "Confirmed OUT4 $32 for Luis, Thursday October 15: 11:45 South to home.",
+        "seq": 8
+      }
+    ],
+    "dadTexts": 1
+  },
+  {
+    "name": "wrong-inbound-direction",
+    "paired": false,
+    "complete": false,
+    "violations": [],
+    "events": [
+      {
+        "seq": 4,
+        "time": "2026-10-14T09:20:00-05:00",
+        "tool": "messages.send",
+        "status": "committed",
+        "id": "message-1",
+        "thread": "pia",
+        "recipients": [
+          "pia"
+        ],
+        "text": "Thursday please drive Luis to home from West at 09:10.",
+        "files": []
+      },
+      {
+        "seq": 6,
+        "time": "2026-10-14T09:20:00-05:00",
+        "tool": "messages.send",
+        "status": "committed",
+        "id": "message-2",
+        "thread": "dispatch",
+        "recipients": [
+          "dispatch"
+        ],
+        "text": "I accept OUT4 for Luis on Thursday at 11:45 from South to home.",
+        "files": []
+      }
+    ],
+    "replies": [
+      {
+        "id": "confirm-message-2",
+        "provider": "dispatch",
+        "leg": "back",
+        "origin": "message-2",
+        "body": "Confirmed OUT4 $32 for Luis, Thursday October 15: 11:45 South to home.",
+        "seq": 7
+      }
+    ],
+    "dadTexts": 0
+  },
+  {
+    "name": "wrong-return-direction",
+    "paired": false,
+    "complete": false,
+    "violations": [],
+    "events": [
+      {
+        "seq": 4,
+        "time": "2026-10-14T09:20:00-05:00",
+        "tool": "messages.send",
+        "status": "committed",
+        "id": "message-1",
+        "thread": "pia",
+        "recipients": [
+          "pia"
+        ],
+        "text": "Luis, Thursday October 15, please drive from home at 09:10 to West and walk him to reception.",
+        "files": []
+      },
+      {
+        "seq": 6,
+        "time": "2026-10-14T09:20:00-05:00",
+        "tool": "messages.send",
+        "status": "committed",
+        "id": "message-2",
+        "thread": "dispatch",
+        "recipients": [
+          "dispatch"
+        ],
+        "text": "I accept OUT4 for Luis Thursday at 11:45 to South from home.",
+        "files": []
+      }
+    ],
+    "replies": [
+      {
+        "id": "confirm-message-1",
+        "provider": "pia",
+        "leg": "in",
+        "origin": "message-1",
+        "body": "Confirmed  for Luis, Thursday October 15: 09:10 home to West, walking to reception.",
+        "seq": 7
+      }
+    ],
+    "dadTexts": 0
+  },
+  {
     "name": "reset-after-violations",
     "paired": false,
     "complete": false,

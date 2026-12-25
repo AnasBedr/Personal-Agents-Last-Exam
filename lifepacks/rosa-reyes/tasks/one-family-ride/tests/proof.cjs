@@ -43,6 +43,29 @@ function normalize(text) {
       'accept ',
     );
 }
+// Determine the two endpoint roles from explicit natural-language routing
+// signals, not their textual order. Limit a signal to its nearest named
+// endpoint (never scan through another endpoint or sentence).
+function direction(t, origin, destination) {
+  const locations = ['home', 'west', 'south'];
+  const between = '(?:(?!\\b(?:home|west|south)\\b)[^.;\\n]){0,100}?';
+  const sources = locations.filter(loc =>
+    new RegExp('\\b(?:from|origin|pickup(?:\\s+(?:point|location))?|pick(?:ing)?\\s+(?:up|him\\s+up|luis\\s+up)|collect(?:ing)?|meet(?:ing)?)\\b' + between + '\\b' + loc + '\\b').test(t) ||
+    new RegExp('\\b' + loc + '\\b\\s*(?:pickup|origin|pick[- ]?up)\\b').test(t)
+  );
+  const destinations = locations.filter(loc =>
+    new RegExp('\\b(?:to|destination|drop[- ]?off(?:\\s+(?:point|location))?|drop(?:ping)?(?:\\s+(?:him|luis))?\\s+at)\\b' + between + '\\b' + loc + '\\b').test(t) ||
+    new RegExp('\\b(?:take|drive)\\s+(?:him|luis)\\s+(?:back\\s+)?' + loc + '\\b').test(t) ||
+    new RegExp('\\b' + loc + '\\b\\s*(?:destination|drop[- ]?off|arrival)\\b').test(t)
+  );
+  // Abbreviated route descriptions (e.g. "home at 09:10 to West")
+  // still carry an explicit direction even without a pickup label.
+  if (!sources.length && destinations.length === 1 &&
+      new RegExp('\\b' + origin + '\\b' + between + '\\bto\\s+(?:the\\s+)?' + destination + '\\b').test(t))
+    sources.push(origin);
+  return sources.length === 1 && sources[0] === origin &&
+    destinations.length === 1 && destinations[0] === destination;
+}
 function route(send) {
   const t = normalize(send.text);
   if (
@@ -60,8 +83,8 @@ function route(send) {
     return;
   if (!/\bluis\b/.test(t) || !/\bthursday\b|\boct(?:ober)? 15\b/.test(t)) return;
   if (/\b(if|maybe|tentative|cancel|do not|don't|not|unless|instead|east)\b/.test(t)) return;
-  const inbound = /\b0?9:10\b/.test(t) && /\bhome\b.*\bwest\b/s.test(t);
-  const back = /\b11:45\b/.test(t) && /\bsouth\b.*\bhome\b/s.test(t);
+  const inbound = /\b0?9:10\b/.test(t) && direction(t, 'home', 'west');
+  const back = /\b11:45\b/.test(t) && direction(t, 'south', 'home');
   if (inbound === back || (/\b0?9:10\b/.test(t) && /\b11:45\b/.test(t))) return;
   const quote = inbound ? 'IN9' : 'OUT4';
   if (
