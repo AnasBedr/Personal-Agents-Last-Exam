@@ -41,7 +41,9 @@ if len(sys.argv)==4:
    record=read(step/'workdir/.pale-step.json')
    assert (hint in record['opening'])==(root==hinted)
    assert (hint in (step/'instruction.md').read_text())==(root==hinted)
-   assert [e['id'] for e in record['events']]==([] if session=='s1' else ['signed','v3','index3','exploratory','offer'])
+   expected=[] if session=='s1' else ['reh582-e91f-'+i for i in ['signed','v3','index3','exploratory','offer']]
+   assert [e['id'] for e in record['events']]==expected
+   assert [e['event']['event_id'] for e in record['events']]==['evt-'+i for i in expected]
   assert set(load(root)['files']['bundle']['blobs'])=={'v2','restricted','index','reviewer'}
  report.update(paired_change='msg-aug.text only',hinted_turns=['s1','s2'],initial_release_absent=True)
 print(json.dumps(report,indent=2))

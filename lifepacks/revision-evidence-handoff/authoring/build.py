@@ -45,9 +45,12 @@ step=json.loads((out/'steps/s2/workdir/.pale-step.json').read_text())
 for entry in step['events']:
  if entry['app']!='files':continue
  ident=entry['id']
- asset=json.loads((task/f'context/events/{ident}-asset.json').read_text())
+ # The timeline ID is an opaque scheduling key, not the file content asset ID.
+ asset_id=entry['event']['payload']['versions'][0]['asset_id']
+ asset=json.loads((task/f'context/events/{asset_id}-asset.json').read_text())
+ assert asset['descriptor']['asset_id']==asset_id
  bundle['catalog']['assets'].append(asset['descriptor'])
- bundle['blobs'][ident]=base64.b64encode(asset['text'].encode()).decode()
+ bundle['blobs'][asset_id]=base64.b64encode(asset['text'].encode()).decode()
  for key in ('records','assets'):bundle['dataset']['expected_counts'][key]+=1
  dest=private/('archive-'+ident+'.json')
  save(dest,bundle)

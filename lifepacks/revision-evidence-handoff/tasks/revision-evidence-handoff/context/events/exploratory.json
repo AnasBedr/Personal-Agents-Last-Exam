@@ -1,5 +1,5 @@
 {
-  "event_id": "evt-exploratory",
+  "event_id": "evt-reh582-e91f-exploratory",
   "at": "2026-10-13T08:45:00-05:00",
   "operation": "files.upsert",
   "payload": {

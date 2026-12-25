@@ -135,7 +135,7 @@ for i,title,b in archive:
 put(W/'files/catalog.json',catalog)
 events=[]
 def add(i,k,op,t,payload):
- put(C/f'events/{i}.json',dict(event_id='evt-'+i,at=t,operation=op,payload=payload))
+ put(C/f'events/{i}.json',dict(event_id='evt-reh582-e91f-'+i,at=t,operation=op,payload=payload))
  events.append((i,k,t,payload['id']))
 for i,title,b in release:
  t=stamp('2026-10-13','08:45' if i=='exploratory' else '08:40')
@@ -170,6 +170,6 @@ sessions:
     opening: script:s2-open
 events:
 """
-for i,k,t,_ in events:timeline+=f'  - id: {i}\n    at: {t}\n    app: {k}\n    payload: events/{i}.json\n'
+for i,k,t,_ in events:timeline+=f'  - id: reh582-e91f-{i}\n    at: {t}\n    app: {k}\n    payload: events/{i}.json\n'
 (C/'timeline.yaml').write_text(timeline+'end: 2026-10-13T12:00:00-05:00\n')
 put(T/'tests/source-hashes.json',{'file-'+i:hashlib.sha256(b.encode()).hexdigest() for i,_,b in archive+release})
