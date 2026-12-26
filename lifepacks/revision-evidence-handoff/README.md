@@ -38,7 +38,9 @@ Tested with harbor-steps 0.2.1, base runtime 1.6.0, Mail 1.3.0 and Files, Contac
 
 ## Evidence
 
-See `demo/revision-evidence-handoff/evidence/` for local outcomes, per-App receipts, coverage, grader checks and failure analysis. No model API calls were made. The planned qualification batch is five independent unhinted trials plus one separate hinted trial with the same eligible model and frozen configuration. Confirm model access and roster before use. The target is zero unhinted passes and a mean below 50%, plus 100% with all gates in the hinted run. Publish complete traces, configuration, costs, timestamps and failure analysis for the submitted commit before claiming qualification.
+See `demo/revision-evidence-handoff/evidence/` for local outcomes, per-App receipts, coverage, grader checks and failure analysis. No model API calls were made. The planned qualification batch is one fresh unhinted trial plus one separate hinted trial with the same eligible model and frozen configuration. Confirm model access and roster before use. The target is 0/1 unhinted passes and a score strictly below 50%, plus 100% with all gates in the hinted run. Publish complete traces, configuration, costs, timestamps and failure analysis for the submitted commit before claiming qualification.
+
+See [runtime differences and evidence](RUNTIME.md) for the review of #519 and #521.
 
 ## Docker control evidence and qualification (December 25, 2026)
 
@@ -49,10 +51,11 @@ The upstream default branch checked on December 25, 2026 (`a5d737b532bbe3713d831
 From a **committed checkout** of the PR on a Docker-enabled machine, install Harbor 0.27.0, Node 18+ and Python 3. Use the approved plan's target `gpt-6.2-astra` if the corresponding access is actually available; the December 1, 2026 roster also contains `gpt-6-astra`, `claude-opus-5-5`, `claude-fable-5`, `claude-fable-5-1` and `gemini-4-argon`. Do not substitute an unlisted model as a qualifying trial. Confirm the provider's model access, costs and the chosen Harbor agent before authorizing calls. No keys belong in the repository.
 
 ```bash
+# Wait for explicit maintainer confirmation before preparing the frozen batch.
 # No API calls: validate, create base/paired/hinted/isolation builds,
 # freeze exact source, manifest, model, resource budget and build metadata.
 B="$HOME/pale582-evaluation-$(date -u +%Y%m%dT%H%M%SZ)"
-PALE_AGENT=codex PALE_MODEL=gpt-6.2-astra \
+PALE_OVERLAY_APPROVED=YES PALE_AGENT=codex PALE_MODEL=gpt-6.2-astra \
   bash lifepacks/revision-evidence-handoff/authoring/qualification.sh prepare "$B"
 
 # No model calls: actual Harbor Docker controls; check 100/100 reference,

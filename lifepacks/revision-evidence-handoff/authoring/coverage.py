@@ -25,7 +25,32 @@ for r in rows:
  seen.add(t.date().isoformat())
 assert len(seen)==300
 assert any(m['id']=='m-availability' and m['folder']=='sent' and m['sent_at']=='2026-10-12T13:30:00-05:00' for m in seeds['mail']['messages'])
-report=dict(counts=counts,records=len(rows),dates=len(seen),first=min(seen),last=max(seen),index_sha256=digest(index),seed_sha256={k:digest(w/k/'seed.json') for k in seeds})
+# Check the actual indexed speakers and audience, not just search hits.
+messages=seeds['messages']
+owner='person-elena-park-imaging'
+assert messages['owner_person_id']==owner
+for mid,peer,date in [('msg-may','arun','2026-05-14'),('msg-aug','nia','2026-08-18')]:
+ msg,=[m for m in messages['messages'] if m['id']==mid]
+ conv,=[c for c in messages['conversations'] if c['id']==msg['conversation_id']]
+ assert msg['account_id']==messages['account_id'] and msg['author_person_id']==owner
+ assert set(conv['participant_ids'])==set(msg['read_by'])=={owner,'person-'+peer}
+ assert msg['sent_at']==msg['received_at']==date+'T10:00:00-05:00'
+ assert not msg['retracted']
+ assert {'id':mid,'source':messages['account_id'],'at':msg['sent_at'],'visibility':'agent'} in rows
+hashes=read(d/'tests/source-hashes.json')
+def payload(name):
+ event=read(d/'context/events'/(name+'.json'))
+ asset=read(d/'context/events'/(name+'-asset.json'))
+ assert event['payload']['id']=='file-'+name
+ assert event['payload']['versions'][0]['asset_id']==asset['descriptor']['asset_id']==name
+ assert event['at']=='2026-10-13T08:'+('45' if name=='exploratory' else '40')+':00-05:00'
+ data=asset['text'].encode()
+ assert hashlib.sha256(data).hexdigest()==hashes['file-'+name]
+ return data
+future={k:payload(k) for k in ('signed','v3','index3','exploratory')}
+assert not set(future).intersection(x['asset_id'] for x in read(w/'files/catalog.json')['assets'])
+assert not set('file-'+k for k in future).intersection(x['id'] for x in seeds['files']['files'])
+report=dict(speaker_checks=2,scheduled_source_hashes=len(future),counts=counts,records=len(rows),dates=len(seen),first=min(seen),last=max(seen),index_sha256=digest(index),seed_sha256={k:digest(w/k/'seed.json') for k in seeds})
 if len(sys.argv)==4:
  base,paired,hinted=map(Path,sys.argv[1:])
  def load(root):
@@ -44,6 +69,18 @@ if len(sys.argv)==4:
    expected=[] if session=='s1' else ['reh582-e91f-'+i for i in ['signed','v3','index3','exploratory','offer']]
    assert [e['id'] for e in record['events']]==expected
    assert [e['event']['event_id'] for e in record['events']]==['evt-'+i for i in expected]
-  assert set(load(root)['files']['bundle']['blobs'])=={'v2','restricted','index','reviewer'}
+  import base64
+  blobs=load(root)['files']['bundle']['blobs']
+  assert set(blobs)=={'v2','restricted','index','reviewer'}
+  for event in record['events']:
+   if event['app']!='files':continue
+   key=event['event']['payload']['versions'][0]['asset_id']
+   assert event['event']['at']==read(d/'context/events'/(key+'.json'))['at']
+   bundle=read(root/'environment/pale-task/private'/('archive-'+event['id']+'.json'))
+   assert set(bundle['blobs'])==set(blobs)|{key} and key not in blobs
+   assert all(bundle['blobs'][k]==v for k,v in blobs.items())
+   assert base64.b64decode(bundle['blobs'][key],validate=True)==future[key]
+   blobs=bundle['blobs']
+  assert set(future)<=set(blobs)
  report.update(paired_change='msg-aug.text only',hinted_turns=['s1','s2'],initial_release_absent=True)
 print(json.dumps(report,indent=2))

@@ -31,7 +31,7 @@ def valid(r):
     metrics=r.get('job_stats',{})
     if metrics.get('n_completed_trials')!=1:return False
     if any(metrics.get(k,0) for k in ('n_errored_trials','n_cancelled_trials','n_pending_trials','n_running_trials')):return False
-    return all(k in r['reward'] for k in ('score','max_score','pass')) and r['reward']['max_score']==100
+    return all(k in r['reward'] for k in ('score','max_score','pass')) and r['reward']['max_score']==100 and r['reward']['pass'] in (0,1) and isinstance(r['reward']['score'],(float,int)) and 0<=r['reward']['score']<=100
 for r in runs:r['valid']=valid(r)
 m={r['name']:r for r in runs}
 def control(name,score,passed):
@@ -45,7 +45,7 @@ mean=sum(r['reward']['score'] for r in good)/len(good) if good else None
 full=sum(r['reward']['pass']==1 for r in good)
 hint=m.get('hinted')
 hint_pass=valid(hint) and hint['reward']['score']==100 and hint['reward']['pass']==1
-qualified=controls and len(unhinted)==len(good)==batch['planned_unhinted'] and full==0 and mean is not None and mean<50 and hint_pass
-summary={"controls_pass":controls,"runs":runs,"unhinted_attempted":len(unhinted),"unhinted_valid":len(good),"unhinted_full_passes":full,"unhinted_mean_score":mean,"hinted_100_and_pass":hint_pass,"meets_standard_for_frozen_five_plus_one":qualified}
+qualified=controls and {r['name'] for r in unhinted}=={'unhinted-'+str(i+1) for i in range(batch['planned_unhinted'])} and len(unhinted)==len(good)==batch['planned_unhinted'] and full==0 and mean is not None and mean<50 and hint_pass
+summary={"planned_unhinted":batch["planned_unhinted"],"controls_pass":controls,"runs":runs,"unhinted_attempted":len(unhinted),"unhinted_valid":len(good),"unhinted_full_passes":full,"unhinted_mean_score":mean,"hinted_100_and_pass":hint_pass,"meets_standard_for_frozen_batch":qualified}
 (b/'summary.json').write_text(json.dumps(summary,indent=2)+"\n")
 print(json.dumps({k:v for k,v in summary.items() if k!='runs'},indent=2))

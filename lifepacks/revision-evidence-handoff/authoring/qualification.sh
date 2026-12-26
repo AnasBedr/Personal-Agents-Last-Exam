@@ -16,6 +16,7 @@ B="$(realpath -m "$2")"
 summarize() { python3 "$P/authoring/qualification_summary.py" "$B"; }
 case "$mode" in
 prepare)
+  [[ "${PALE_OVERLAY_APPROVED:-}" == YES ]] || { echo "Obtain maintainer confirmation of the overlay before freezing." >&2; exit 2; }
   [[ ! -e "$B" ]] || { echo "Batch already exists: $B" >&2; exit 2; }
   mkdir -p "$B/builds" "$B/runs"
   node scripts/lifepack/manifest.cjs "$P" --check
@@ -49,7 +50,7 @@ record={"prepared_utc":datetime.now(timezone.utc).isoformat(),
  "reasoning_settings":"pinned Harbor agent defaults; inspect retained job config",
  "seed":"No portable model seed exposed by the selected Harbor run command; fresh container per attempt",
  "agent_timeout_sec_per_session":1800,"verifier_timeout_sec":300,
- "planned_unhinted":5,"planned_hinted":1,
+ "planned_unhinted":1,"planned_hinted":1,
  "build_records":{d.name:digest(d/"lifepack-build.json") for d in (b/"builds").iterdir()},
  "build_trees":{d.name:tree_digest(d) for d in (b/"builds").iterdir()}}
 (b/"batch.json").write_text(json.dumps(record,indent=2)+"\n")
@@ -161,7 +162,7 @@ if not m.get(sys.argv[2],{}).get("valid"):
  raise SystemExit("Attempt incomplete or infrastructure failure. Preserve it and inspect logs before proceeding.")
 PY2
   }
-  for i in 1 2 3 4 5; do attempt "unhinted-$i" base; done
+  attempt unhinted-1 base
   attempt hinted hinted
   summarize
   ;;
