@@ -32,8 +32,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 253,
-        "sha256": "dec435dd7ca763d902d2e65025acb684c0b0f3c27af8f42c135a59d343707170"
+        "bytes": 113,
+        "sha256": "0e100d020c003db77018183a1bd0ab6adf567e8b990c52f147b33bf9ad039c2a"
       },
       "provenance": {
         "dataset_id": "inez-files",
@@ -79,8 +79,8 @@
         "packaging": "bundled"
       },
       "integrity": {
-        "bytes": 183,
-        "sha256": "918448279dd17f162924f7b9512e46e48e49d8c6a819ac655daa9b5c6edad67d"
+        "bytes": 190,
+        "sha256": "8f2091d7527f60f16dd2b6c17071bf125451201831f490b0c8241695d401d81d"
       },
       "provenance": {
         "dataset_id": "inez-files",

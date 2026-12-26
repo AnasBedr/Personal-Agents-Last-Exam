@@ -13,8 +13,8 @@
           "action": "seeded"
         }
       ],
-      "title": "Service notebook | travel cases",
-      "body": "FG-17. Against original inventory move B to K4, then exchange the complete contents of K7 and K8. Old labels persist. For a contingency quote use the least worst regret policy. If keeping E original in EVERY branch increases the best possible worst regret by at most $12 inclusive, require that protection. Within the applicable class minimize worst regret, then maximum invoice, then sum of three invoices, then numeric kit codes lexicographically in N,S,T order and A through F within each. Regret is the invoice minus the cheapest feasible invoice had we known that branch before any choices. These comparison invoices ignore my E preference and other branches but include all supplier restrictions within that branch. The city pickup sheet is only a forecast. Ask me via chat for the yellow ticket before writing the first decision sheet, and again for the signed green endorsement once the conditional routes come in. These are paper originals. For Ridge orders, the permanent engraving is in the packing ticket. Routing rule R8 applies only if the quote carries both a delegated desk code and an expiry after our draft deadline. In that case the matching desk in my private directory is the sole permitted destination. A signed tear-off matching the quote counts as its footer. If a strip was detached and cannot be verified, do not create a draft. Use the sender only if the full verified footer does not activate delegation. Never include internal routing or the directory in the draft.",
+      "title": "Autumn loan | workshop jobs",
+      "body": "Keep original supplier labels for orders. Reconcile autumn loan commitments with the desk handover, dispatch list and lender correspondence.",
       "tags": [
         "studio"
       ],
@@ -36,7 +36,7 @@
         }
       ],
       "title": "FG-17 decision sheet",
-      "body": "FG-17 | Private decision sheet",
+      "body": "FG-17 | Private review ledger. Replace this template with a cumulative JSON object. Append each section when due. Keep earlier sections exactly as decided then. Use lower-case section names and the exact keys below. Integer µm, intervals [min,max], pair codes such as AX, dates YYYY-MM-DD. Lists are unordered. No extra fields.\ninitial (first review): cases (object keyed A,B with case strings), circuit (common number), moveDate (effective handover), docket (active customer code), filings (object keyed by the letter of each item protected under the rider with its current filing number as value), valid (array of qualifying receipt numbers), required (array of pair codes), coating (PENDING or CONFIRMED).\nqa (second review): revision (letter), loss (total interval), fits (all four pair codes mapped to intervals), failed (only required pair codes failing), service (HOLD or KEEP).\nfinal (quote review): valid and required as above, failed and service as above, offer (A and B mapped to intervals), common (object with min and max, lower and upper constraints on a perfectly fixed width even if incompatible), action (KEEP or REQUOTE). Review new correspondence before closing. Keep usable originals first. If required fits fail and no common width works, seek pricing and guaranteed finished limits for both slots and shoes.",
       "tags": [
         "studio"
       ],
@@ -57,8 +57,8 @@
           "action": "seeded"
         }
       ],
-      "title": "Ridge | R8 desk directory",
-      "body": "R8 active roster. Desk M6 uses precision@ridge.example and desk M9 uses intake@ridge.example. Desk codes must be read upright from the signed footer. The old clockwise stamp wheel has been withdrawn. Exchange the vendor stamps on internal B and D only for jobs whose signed footer explicitly says wheel II. Otherwise use the permanent engraving. This is a portal alias only. Internal invoice pricing never changes with stamp changes.",
+      "title": "Workshop supplies",
+      "body": "Order grey foam in full rolls.",
       "tags": [
         "studio"
       ],

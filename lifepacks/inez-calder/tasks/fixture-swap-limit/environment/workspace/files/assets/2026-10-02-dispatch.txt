@@ -1,9 +1,1 @@
-FG-17 dispatch. Chicago Nov 2026. T = Thursday 12, F = Friday 13. Each row stands alone. ID, time, circuit, cases.
-1 T09:00 1 K2 K4
-2 T09:37 1 K2 K4
-3 T11:00 2 K4 K5
-4 T14:00 3 K5 K6
-5 F08:00 4 K6 K7
-6 F10:00 2 K7 K8
-7 F13:00 3 K2 K8
-8 F15:00 1 K4 K6 K8
+Autumn loan • North Clay • 2 October 2026 • Final dispatch by case. Circuit 18: K61, K52. Circuit 19: K98.

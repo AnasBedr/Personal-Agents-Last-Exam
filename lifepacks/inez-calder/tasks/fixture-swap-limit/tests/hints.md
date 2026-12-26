@@ -1,1 +1,1 @@
-Check the service notebook, the August packing ticket, the receiving desk record, the Ridge directory in Notes, and the release register. Inez holds the paper movement records.
+Compare the September handover with dispatch. Apply the July rider in its stated direction. Reconcile the signed annex, reprint and counter stamps for each review.

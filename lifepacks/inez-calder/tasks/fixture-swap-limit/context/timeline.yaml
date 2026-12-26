@@ -19,6 +19,10 @@ events:
     at: 2026-11-11T08:10:00-06:00
     app: mail
     payload: events/correction.json
+  - id: fg17-carbon-inez
+    at: 2026-11-11T08:55:00-06:00
+    app: mail
+    payload: events/carbon.json
   - id: fg17-20261111-offer-inez
     at: 2026-11-11T09:00:00-06:00
     app: mail

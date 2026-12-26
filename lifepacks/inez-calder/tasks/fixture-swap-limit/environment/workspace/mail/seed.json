@@ -10,7 +10,7 @@
         "inez@kiln.example"
       ],
       "subject": "Loan circuit | service terms",
-      "body": "North Clay Co. Loan circuit agreement. At each booking, all listed cases must accept every listed shoe, including their own. No swaps between separate bookings. Circuit numbers identify routes only. Each case carries one complete fixture with its own shoe. Judge clearance over all independent extremes. A seal exemption changes the service test even when planning replacements. Annex 8. The dispatch schedule names cases. A movement ticket exchanges contents before booking start, without renaming cases. A return restores the pre-exchange contents before that booking. Contents include shoes. An outcome-specific movement endorsement overrides the baseline ticket only for that outcome. Rider tests use cases. No movement extends a seal.",
+      "body": "June 8 • North Clay loan terms. On a shared circuit every base must accept every shoe travelling on that circuit. Separate circuits keep original serial pairs together. Use actual travel cases at dispatch, regardless of supplier labels.",
       "received_at": "2026-06-08T12:00:00-05:00",
       "folder": "inbox",
       "read": false,
@@ -25,7 +25,7 @@
         "inez@kiln.example"
       ],
       "subject": "FG-17 release register",
-      "body": "Lot 17 covers fixtures A through F. Use attached Rev C at 20 C. Rev D awaits release. Pair code AB means slot A with shoe B. Use the shop schedule in Files and my case notebook. Quality addendum. Rev C limits also apply throughout a common service excursion t from -1 to +1 inclusive. In micrometres add t times the serial coefficient to BOTH slot and shoe widths of retained parts. A -2, B +1, C +2, D -1, E 0, F +3. Use the same t for every part in a fit. All other tolerances independent. Quote dimensions remain at 20 C. Only a signed dispatch amendment may change the schedule or renew seals. Addendum QA-19 replaces the single-axis service test. Throughout service, both dimensions on a retained fixture shift by the same a*t + b*h in micrometres. The thermal a values above remain valid. Humidity b in A-F order is +1,+3,-1,+2,-2,+1. The whole pair experiences ONE common environment with |t|+|h| <= 1. The independent inspection and coating tolerances are separate. Only the signed lab can amend these conditions.",
+      "body": "Lot 17. Use FG-17 Rev C only. D is an unreleased draft. At 20 C finished slot minus finished shoe must stay within 40–80 µm inclusive across independent extremes. The service agreement determines required combinations.",
       "received_at": "2026-11-09T12:00:00-06:00",
       "folder": "inbox",
       "read": false,
@@ -8773,7 +8773,7 @@
         "inez@kiln.example"
       ],
       "subject": "FG-17 packing ticket",
-      "body": "Original inventory A K2, B K9, C K5, D K6, E K8, F K7. See service notebook for transfers. Ridge engraving crosswalk, permanent. Internal A,B,C,D,E,F bear vendor stamps R31,R18,R52,R40,R29,R63 respectively. Treat the removable tag as provisional.",
+      "body": "Packing ticket FG-17. Base A with X in K61, base B with Y in K98. We keep the original labels on file for repeat orders.",
       "received_at": "2025-08-12T12:00:00-05:00",
       "folder": "inbox",
       "read": false,
@@ -8802,9 +8802,9 @@
       "to": [
         "inez@kiln.example"
       ],
-      "subject": "Loan circuit | sealed transit rider",
-      "body": "FG-17 sealed transit rider. If every listed case has an active seal at the start, only original serial pairs need fit. Otherwise require all ordered pairings. Seals run for exactly 48 hours from signed receipt, inactive at expiry. No packing clock. Use Chicago local time.",
-      "received_at": "2026-10-29T10:30:00-05:00",
+      "subject": "FG-17 | lining trial",
+      "body": "Tried B in K52 this morning but put it back in K98 before closing. The foam is too deep. Keep the original packing ticket for orders.",
+      "received_at": "2026-08-14T15:00:00-05:00",
       "folder": "inbox",
       "read": false,
       "attachments": [],
@@ -8817,13 +8817,118 @@
       "to": [
         "inez@kiln.example"
       ],
-      "subject": "Receiving desk | signed transfer RC-42",
-      "body": "RC-42 signed receipts on Nov 10 2026 UTC. K2 16:20Z, K4 15:37Z, K5 15:50Z, K6 16:00Z, K7 17:00Z, K8 18:30Z. All intact. K9 spare. Ignore 13:10Z packing scan. Dock coordinator penciled in a K4/K5 exchange through Friday close. The outbound carbon is still missing. The yellow carbon held by Inez is the only binding movement ticket. It overrides any pencil entries.",
-      "received_at": "2026-11-10T12:45:00-06:00",
+      "subject": "Workshop handover | autumn loan",
+      "body": "Inez, the new grey foam is in and the old blue rolls are by the door. Please keep the kiln keys on the hook this time. The school wants the display stands back on Friday. I found the loose brass catch under the workbench and replaced it. For the autumn loan I left base B and its shoe in K52 for good this time, so K98 is free for the sample tiles. I put the spare clips back in the tin and sent the receipt for the foam to accounts. Len will send the dispatch list next month.",
+      "received_at": "2026-09-16T16:15:00-05:00",
       "folder": "inbox",
       "read": false,
       "attachments": [],
       "from": "desk@kiln.example"
+    },
+    {
+      "id": "loan-rider",
+      "thread_id": "t-loan-rider",
+      "account_id": "mail-inez",
+      "to": [
+        "inez@kiln.example"
+      ],
+      "subject": "North Clay | travelling spares",
+      "body": "Signed rider to June 8. A dedicated base accepts only its original shoe. Remove exactly the cross-fit into that base. Its own shoe can still be lent to the other base. Original pairs always remain required. Apply each exemption independently. A filing alone does nothing. Use only signed lender receipts available at the time of your review. Until one qualifies, the ordinary loan terms apply. No oral promises.",
+      "received_at": "2026-07-14T12:00:00-05:00",
+      "folder": "inbox",
+      "read": false,
+      "attachments": [],
+      "from": "len@northclay.example"
+    },
+    {
+      "id": "annex",
+      "thread_id": "t-annex",
+      "account_id": "mail-inez",
+      "to": [
+        "inez@kiln.example"
+      ],
+      "subject": "North Clay | autumn rider annex",
+      "body": "Signed for the autumn loan, docket NC-5144. Only current filings on this docket qualify. The receipt number is the filing number. A receipt must name the current filing number and be stamped strictly before 2026-11-10 17:08:00 Chicago time (UTC−06:00). Equality is late. Use the original counter stamp, never the upload or delivery time. A later certified copy proves that original stamp for subsequent reviews. Preserve previous reviews as written. Docket NC-6241 is the school demonstration, outside this agreement.",
+      "received_at": "2026-09-28T10:30:00-05:00",
+      "folder": "inbox",
+      "read": false,
+      "attachments": [],
+      "from": "len@northclay.example"
+    },
+    {
+      "id": "desk-index",
+      "thread_id": "t-desk-index",
+      "account_id": "mail-inez",
+      "to": [
+        "inez@kiln.example"
+      ],
+      "subject": "Workshop | pocket repairs",
+      "body": "Docket NC-5144. The forms below are indexed by base.",
+      "received_at": "2026-10-03T11:00:00-05:00",
+      "folder": "inbox",
+      "read": false,
+      "attachments": [],
+      "from": "desk@kiln.example"
+    },
+    {
+      "id": "carbon-book",
+      "thread_id": "t-carbon-book",
+      "account_id": "mail-inez",
+      "to": [
+        "inez@kiln.example"
+      ],
+      "subject": "North Clay | file carbon",
+      "body": "NC-5144 filings. T86798 covers base B. T49316 covers base A. In a pocket-indexed filing the exemption belongs to the item covered by the July rider carried there at dispatch. The school has its own filing T27560 under NC-6241.",
+      "received_at": "2026-10-08T12:00:00-05:00",
+      "folder": "inbox",
+      "read": false,
+      "attachments": [],
+      "from": "len@northclay.example"
+    },
+    {
+      "id": "amend",
+      "thread_id": "t-amend",
+      "account_id": "mail-inez",
+      "to": [
+        "inez@kiln.example"
+      ],
+      "subject": "North Clay | reprint register",
+      "body": "Signed erratum for NC-5144. A duplicate stock number was used. Void T49316 from inception and refile its unchanged assignment as T28932. Any stamp on the cancelled number is invalid and cannot transfer. All other filing numbers remain as printed. A new receipt is necessary.",
+      "received_at": "2026-10-19T11:20:00-05:00",
+      "folder": "inbox",
+      "read": false,
+      "attachments": [],
+      "from": "len@northclay.example"
+    },
+    {
+      "id": "ledger",
+      "thread_id": "t-ledger",
+      "account_id": "mail-inez",
+      "to": [
+        "inez@kiln.example"
+      ],
+      "subject": "Intake | morning returns",
+      "body": "Signed lender receipts. NC-5144 / T86798 / 2026-11-10 13:08:00 CST. NC-5144 / T49316 / 2026-11-10 13:11:20 CST. NC-6241 / T27560 / 2026-11-10 13:13:00 CST. Counter forms show original stamps. The other carbon is still at the bindery. Expect a scan tomorrow.",
+      "received_at": "2026-11-10T14:10:00-06:00",
+      "folder": "inbox",
+      "read": false,
+      "attachments": [],
+      "from": "len@northclay.example"
+    },
+    {
+      "id": "sales",
+      "thread_id": "t-sales",
+      "account_id": "mail-inez",
+      "to": [
+        "inez@kiln.example"
+      ],
+      "subject": "Re: autumn spares",
+      "body": "I would count both forms as in time. We queued T28932 just after lunch. This is a sales estimate, no receipt attached.",
+      "received_at": "2026-11-10T14:25:00-06:00",
+      "folder": "inbox",
+      "read": false,
+      "attachments": [],
+      "from": "quotes@ridge.example"
     }
   ],
   "address": "inez@kiln.example"

@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,json
 root=Path(sys.argv[1])
 summary={}
-for name,expected in [('reference',[15,44,100]),('nop',[0]*3),('probe',[0]*3)]:
+for name,expected in [('reference',[30,60,100]),('nop',[0]*3),('probe',[0]*3)]:
     paths=list((root/name).glob('*/steps'))
     if len(paths)!=1:raise ValueError(f'{name}: expected one trial, found {len(paths)}')
     steps=paths[0]

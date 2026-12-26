@@ -7,7 +7,7 @@ schema_version = "1.4"
 
 [task]
 name = "pale/fixture-swap-limit"
-version = "0.6.0"
+version = "0.8.0"
 description = "Resolve the FG-17 guide clearance dispute"
 authors = []
 keywords = ["work-business", "personal-agent"]

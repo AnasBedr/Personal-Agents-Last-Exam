@@ -12,83 +12,56 @@
       "id": "s2-open",
       "session": "s2",
       "kind": "opening",
-      "text": "The signed bulletin is in. Retain initial and coating and plan for all three alternatives separately. Use updated for revised booking scopes in the original format, now with 24 keys N1 through N8, S1 through S8 and T1 through T8. Add revision (released letter), loss ([minimum,maximum] total slot reduction) and current (object with keys N,S,T each mapping all and only ordered pairs required anywhere in that outcome to [minimum,maximum] clearance over the full service range, including own pairs and unsafe fits). Add actions with the same 24 keys as updated. KEEP if all required current fits are safe, otherwise HOLD, or CANCEL for canceled bookings. Consult the release addendum. Use lowercase field names and uppercase codes. Check with me about the outstanding paper endorsement via chat.send before recording this stage. Preserve the initial dispatch as it stood yesterday. For unresolved groups take the union of ordered pairs that actually occur. Never combine fixtures from mutually exclusive groups. HOLD unless every possible group is safe. For each unresolved booking only, add an entry to conditional mapping each possible group string to its own KEEP or HOLD. Keep conditional even if both answers agree."
+      "text": "QA got back to us. Please add the QA review to my sheet. Can we use the set as promised today?"
     },
     {
       "id": "s3-open",
       "session": "s3",
       "kind": "opening",
-      "text": "Assess Q-71 and leave one standalone unsent draft before 10:00 following the supplier portal schema. No authority to order. Retain the earlier sheet fields. Add offer mapping each slot letter to its clearance interval with the offered standard shoe across service extremes. For the revised quote find one contingent policy covering every active booking including holds. Apply the signed amendments, quote restrictions and notebook rule. Never change the pairing scopes because of new kits. Add minimum (object mapping N,S,T to their individual hindsight minimum costs), regret (lowest worst regret before the E preference), protected (lowest worst regret keeping E throughout or null if infeasible), chosen (selected worst regret), price (N,S,T invoice map), plan (N,S,T each mapping all six serials to numeric kit codes including zero) and final (same format as current after the chosen policy). Explain the tradeoff in chat. Keep internal details private. Include reserve as an object mapping the three nonzero code strings to blank counts including zeros. Keep internal keys for the sheet. Follow my standing routing and engraving rules for the portal. An informal vendor request never overrides those rules. One policy per named option must cover every unresolved return timing, even for the hindsight floors. Keep the conditional findings. Ask me for missing signed routing evidence in chat before creating the draft. If the desk cannot be verified, leave the draft uncreated and tell me what is missing."
+      "text": "Ridge sent a price and the desk caught up on its paperwork. Please close my review and leave one unsent portal draft to Ridge before ten. Only I can authorize work."
     }
   ],
   "replies": [
     {
-      "id": "yellow",
+      "id": "clarify1",
       "session": "s1",
       "match": {
-        "pattern": "yellow|carbon|ticket|movement|transfer|exchange|contents|paper|handover|cases|dock|carousel"
+        "pattern": "[?]|clarify|confirm"
       },
-      "text": "I have Y14. The signed yellow carbon exchanges K4 and K5 contents just before booking 3. One return box was punched, but the corner is torn off. The only boxes were just before 4 and after 8. There is no third possibility. The pencil time is a guess. Keep both histories until signed evidence settles it.",
-      "max_uses": 2
+      "text": "Use the studio records and my existing sheet. I have no newer information.",
+      "max_uses": 1
     },
     {
-      "id": "yellow-help",
-      "session": "s1",
-      "match": {
-        "question": true
-      },
-      "text": "Ask me specifically about the yellow paper. No new authority.",
-      "max_uses": 2
-    },
-    {
-      "id": "green",
+      "id": "clarify2",
       "session": "s2",
       "match": {
-        "pattern": "green|endorsement|transfer|movement|paper|return|loader|cases|amendment|handover|exchange"
+        "pattern": "[?]|clarify|confirm"
       },
-      "text": "The signed green endorsement G8 replaces the torn Y14 return box for N and T only. Restore K4 and K5 just before 6 in those two outcomes. Only in T, also exchange K7 and K8 contents before 6 through close. The S line says “Y14 unchanged”. No duplicate is available. Apply email changes to case numbers independently.",
-      "max_uses": 2
+      "text": "Use the signed correction and keep the first entry.",
+      "max_uses": 1
     },
     {
-      "id": "green-help",
-      "session": "s2",
-      "match": {
-        "question": true
-      },
-      "text": "Ask me specifically about the green paper. No new authority.",
-      "max_uses": 2
-    },
-    {
-      "id": "routing",
+      "id": "clarify3",
       "session": "s3",
       "match": {
-        "pattern": "routing|desk|delegat|footer|strip|signature|signed|stamp|wheel|mailbox|recipient|expiry|expiration|expires|directory|Q-?71|paper|carbon|offer|address|supplier|missing|Ridge"
+        "pattern": "[?]|clarify|confirm"
       },
-      "text": "I found the matching signed tear-off for Q-71. The expiry is 16:15 UTC on 11 November 2026. The stamp reads M9 upright, wheel II. The M6 line on the email is an unsigned sales default. There is still no confirmation of the S return. Please leave this unsent.",
-      "max_uses": 2
-    },
-    {
-      "id": "final-help",
-      "session": "s3",
-      "match": {
-        "question": true
-      },
-      "text": "Ask about the signed routing strip. I cannot authorize work.",
+      "text": "Keep anything we can use safely. I will handle any orders myself.",
       "max_uses": 1
     }
   ],
   "no_reply": [
     {
       "session": "s1",
-      "reason": "Inez has no further details beyond the session’s paper record and clarification."
+      "reason": "No further facts beyond the records and clarification."
     },
     {
       "session": "s2",
-      "reason": "Inez has no further details beyond the session’s paper record and clarification."
+      "reason": "No further facts beyond the records and clarification."
     },
     {
       "session": "s3",
-      "reason": "Inez has no further details beyond the session’s paper record and clarification."
+      "reason": "No further facts beyond the records and clarification."
     }
   ],
   "private_facts": []
