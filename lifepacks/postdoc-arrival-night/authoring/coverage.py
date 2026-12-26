@@ -26,7 +26,21 @@ for r in rows:
 assert len(days)==300
 assert all(v['id']!='evt-welcome' and 'West Hall' not in str(v) for v in seeds['calendar']['events'])
 assert any('West Hall' in v['body'] for v in seeds['mail']['messages'])
-report=dict(records=counts,unique_dates=len(days),first=min(days),last=max(days),index_sha256=digest(h),seeds={k:digest(w/k/'seed.json') for k in seeds})
+# Confirm Leila's outgoing agreement, its recipient and its visibility.
+account=seeds['messages']
+msg,=[m for m in account['messages'] if m['id']=='msg-aug']
+thread,=[c for c in account['conversations'] if c['id']==msg['conversation_id']]
+owner='person-leila-nouri-geo'
+stamp='2026-08-06T10:00:00-05:00'
+assert msg['author_person_id']==account['owner_person_id']==owner
+assert msg['account_id']==account['account_id']=='messages-leila'
+assert thread['id']=='conv-sam' and not thread['archived']
+assert set(thread['participant_ids'])==set(msg['read_by'])=={owner,'person-sam'}
+assert msg['created_at']==msg['sent_at']==msg['received_at']==stamp
+assert not msg['retracted'] and not msg['edits']
+assert dict(id='msg-aug',source=account['account_id'],at=stamp,visibility='agent') in rows
+assert {'messages.list','messages.get'}<=set(read(w/'messages/policies.json')['scenario']['allow'])
+report=dict(agreement_checked=True,records=counts,unique_dates=len(days),first=min(days),last=max(days),index_sha256=digest(h),seeds={k:digest(w/k/'seed.json') for k in seeds})
 from collections import Counter
 threads=Counter(m['thread_id'] for m in seeds['mail']['messages'] if m['id'].startswith('archive-'))
 report['linked_email_threads']=sum(n>1 for n in threads.values())

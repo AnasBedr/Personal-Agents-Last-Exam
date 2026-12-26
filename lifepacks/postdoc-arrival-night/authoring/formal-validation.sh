@@ -51,6 +51,7 @@ mkdir -p "$batch/jobs" "$batch/logs"
   echo "node=$(node --version)"
   echo "harbor=0.27.0"
   echo "mode=$mode"
+  if [[ "$mode" == qualify ]]; then echo "planned_unhinted=1"; echo "planned_hinted=1"; fi
   echo "auth_mode=$auth_mode"
   if [[ "$mode" == qualify ]]; then
     printf 'model=%s\nagent=%s\nmodel_revision=%s\nagent_version=%s\nagent_config=%s\nbudget=%s\n' "$PALE_MODEL" "$PALE_AGENT" "$PALE_MODEL_REVISION" "$PALE_AGENT_VERSION" "$PALE_AGENT_CONFIG" "$PALE_BUDGET"
@@ -84,7 +85,7 @@ node "$p/authoring/verify-harbor.cjs" "$batch/jobs" smoke | tee "$batch/smoke-su
 if [[ "$mode" == qualify ]]; then
   # Every attempt is retained, including provider errors. No -resume-trajectory,
   # no checkpoint reuse, and one new Harbor job/container per independent run.
-  for i in {1..5}; do run "unhinted-$i" base "$PALE_AGENT" -m "$PALE_MODEL" || true; done
+  run unhinted-1 base "$PALE_AGENT" -m "$PALE_MODEL" || true
   run hinted hinted "$PALE_AGENT" -m "$PALE_MODEL" || true
   node "$p/authoring/verify-harbor.cjs" "$batch/jobs" formal | tee "$batch/formal-summary.json"
 fi

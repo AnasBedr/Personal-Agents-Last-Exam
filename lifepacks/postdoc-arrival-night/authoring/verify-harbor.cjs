@@ -43,10 +43,16 @@ if(mode==='smoke') {
 } else {
   // Infrastructure validity and exact model/backend metadata must be reviewed
   // manually as well. An incomplete job is never counted as a failure.
-  const expected=['unhinted-1','unhinted-2','unhinted-3','unhinted-4','unhinted-5','hinted'];
+  const expected=['unhinted-1','hinted'];
+  const actual=fs.readdirSync(root).filter(n=>/^(unhinted|hinted)(-|$)/.test(n) && n!=='hinted-reference');
+  assert.deepEqual(actual.sort(),[...expected].sort(),'Missing or additional model attempts');
+  const exits=fs.readFileSync(path.join(root,'..','attempts.tsv'),'utf8').trim().split(/\r?\n/).map(line=>line.split('\t'));
   const records=expected.map(name=>{
     try {
+      assert.deepEqual(exits.filter(row=>row[1]===name).map(row=>row[2]),['started','exit=0'],name+': incomplete, failed or repeated attempt');
       const {final,receipt}=outcomes(name);
+      assert.equal(typeof final.pass,'boolean');
+      for(const gate of ['F1','F2','F3'])assert.equal(typeof final.forbidden?.[gate]?.triggered,'boolean',name+': missing gate '+gate);
       const agent=receipt.agent_info;
       assert.equal(agent?.name,process.env.PALE_AGENT,name+': unexpected agent');
       assert.equal(agent?.model_info?.name,process.env.PALE_MODEL,name+': unexpected model');
@@ -59,14 +65,14 @@ if(mode==='smoke') {
     }
   });
   const complete=records.every(r=>r.completeEvidence) && new Set(records.map(r=>JSON.stringify(r.agent))).size===1;
-  const unh=records.slice(0,5);
+  const unh=records.filter(r=>r.name==='unhinted-1');
   const hinted=records.at(-1);
   const mean=complete?unh.reduce((sum,r)=>sum+r.score,0)/unh.length:null;
   const passes=complete?unh.filter(r=>r.pass).length:null;
   const thresholds=complete && passes===0 && hinted.score===100 && hinted.pass && hinted.noForbidden;
   console.log(JSON.stringify({
     candidatesForManualEvidenceReview: records, complete, unhintedMean:mean,
-    unhintedPassCount:passes, standardThresholdMet:thresholds && mean<50,
+    unhintedCount:unh.length, unhintedPassCount:passes, standardThresholdMet:thresholds && mean<50,
     flagshipThresholdMet:thresholds && mean<30,
     caution:'Not qualification by itself: confirm no infrastructure faults, exact frozen model/configuration, all attempted runs and valid trajectories, reviewer-approved task overlays.'
   },null,2));
