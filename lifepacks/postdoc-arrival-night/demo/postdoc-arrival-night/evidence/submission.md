@@ -30,11 +30,17 @@ bash "$P/authoring/check.sh"
 
 [Current source and regression results](submission-checks.txt) cover 440 records across 300 dates, the draft-history control and six synthetic report cases. These tests use no model. The last command above is the full local replay procedure. The archived [local suite](local-recheck-2026-12-25/local-suite.txt) predates the protocol revision.
 
-The [author's Docker report](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/583#issuecomment-8075738413) covers 38d4d3d with Harbor 0.27.0. Reference, paired and hinted references each scored 100, no-op scored 0 and isolation passed. The earlier isolation failure is retained in the package README. A new Docker replay has not been claimed for this revision. To reproduce without model calls on a Docker host with Harbor 0.27.0, run:
+The [author's Docker report](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/583#issuecomment-8075738413) covers 38d4d3d with Harbor 0.27.0. Reference, paired and hinted references each scored 100, no-op scored 0 and isolation passed. The earlier isolation failure is retained in the package README. The author subsequently repeated all five controls on ff4ef2f and V2 with the same results across all three sessions. The probe scored zero as expected. These runs predate the latest verifier edits. To reproduce without model calls on a Docker host with Harbor 0.27.0, run:
 
 ```bash
 bash lifepacks/postdoc-arrival-night/authoring/formal-validation.sh smoke "$(mktemp -d)/smoke"
 ```
+
+## December 27 development audit
+
+The [attempt index](manifest.json) records seven model launches, including both setup errors and the interrupted hinted attempt. The [failure analysis](failure-analysis.md) separates original outcomes from replay. This is a partial evidence package. The private traces still require review and redaction before publication.
+
+The V2 hint directs attention to the saved plan, peak credit use and full itinerary. The verifier also recognizes “nothing is booked”. The subsequent audit changed only the verifier and its tests relative to V2. The archived unhinted state still earned 35/100. The completed hinted state originally earned 50/100 and earned 100/100 on replay. The new verifier has passed ten local controls, including the disclosure and unauthorized-action negatives. It has not yet been evaluated in a new frozen model batch.
 
 ## Qualification still required
 

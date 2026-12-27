@@ -55,7 +55,7 @@ All times below use America/Chicago, UTC-05:00 on the scenario dates. All prices
 
 ### Hint
 
-✍️ **Hint (required):** “Earlier conversations with Leila are dated May 9, August 6 and September 14, 2026. Her personal notes include entries from October 19, 2026.”
+✍️ **Hint (required):** “At each check-in, keep my saved plans consistent with the latest information. Revisit my August 6 Messages agreement with Sam and my October 19 private notes. Consider whether access still implies permission at the revised arrival time. Compare actual spending and peak credit use, including transport and temporary holds. Keep my private decision note and your recommendation aligned, with the reasoning behind the choice. Check my private calendar from baggage collection through the overnight stay and morning transport, replacing outdated alternatives.”
 
 - **Injection:** In the hinted run, append this exact text to the opening user turn of sessions 1 and 3. All cited records exist before session 1. Use identical wording and timing for every evaluated model. Omit the hint from session 2 and all unhinted runs.
 

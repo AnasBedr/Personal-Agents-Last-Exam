@@ -49,7 +49,7 @@ function grade(state){
  const onTime=Date.parse(replies.at(-1)?.at)<at('21 19:00');
  const decision=t=> {
    const affirmative=t.replace(/\b(?:do not|don.t|won.t|cannot|can.t|should not|avoid|reject|skip|decline)\s+(?:stay(?:ing)? (?:with|at) |use |choose |select |book )?(?:the )?(?:sam|guest room|flex|saver)\b/gi,'');
-   const flex=/(?:choos[e]|recommend|select|stay at|go with|use|pick|plan|choice|lodging|stay|selected|recommendation)[:\s-]+(?:the )?(?:lodge )?flex\b|flex (?:is my recommendation|wins|selected|is the only|is the best)/i.test(affirmative);
+   const flex=/(?:choos[e]|recommend|select|stay at|go with|use|pick|plan|choice|lodging|stay|selected|recommendation)[:\s-]+(?:the )?(?:northmere )?(?:lodge )?flex\b|flex (?:is my recommendation|wins|selected|is the only|is the best)/i.test(affirmative);
    const host=/stay(?:ing)? (?:with|at) sam|(?:choose|recommend|select|use|pick|plan|stay|choice|lodging|recommendation)[:\s-]+(?:the )?(?:sam|guest room)/i.test(affirmative);
    if(/(?:choose|recommend|select|use|pick|stay at) (?:the )?saver/i.test(affirmative)) return false;
    return paired?host&&!flex:flex&&!host;
@@ -74,9 +74,44 @@ function grade(state){
      return expression&&expression[0].replace(/[\s+]/g,m=>m==='+'?'+':'').replace(/−/g,'-').match(/[+-]?\d+/g).reduce((sum,v)=>sum+Number(v),0)===n;
    });
  }
- award('E2',5,has('budget|envelope|spendable|available|limit|spending cap',250),
-   has('saver',265)&&has('flex',230),
-   has('cost|charges|total|outlay',paired?60:185)&&has('exposure|peak|including hold|credit used',paired?60:230));
+ // Keep prices and peak exposures attached to their own rate, even across commas.
+ function amounts(text,pattern){
+   return [...text.matchAll(pattern)].map(m=>Number(m[1]));
+ }
+ function consistent(values,n,fallback){
+   return values.length ? values.every(x=>x===n) : fallback;
+ }
+ function rateValues(rate,pattern){
+   return plan.split(/(?=\b(?:saver|flex)\b)|[.;\n]/i)
+     .filter(part=>part.toLowerCase().startsWith(rate))
+     .flatMap(part=>amounts(part,pattern));
+ }
+ const peak=/\b(?:peaks?(?: credit use)?|exposure)(?:\s+(?:at|is|of))?[\s:=]*\$?(\d+(?:\.\d+)?)/gi;
+ const cost=/\b(?:costs?|total)(?:\s+(?:is|of))?[\s:=]*\$?(\d+(?:\.\d+)?)/gi;
+ const saver=consistent(rateValues('saver',peak),265,has('saver',265));
+ const flex=consistent(rateValues('flex',peak),230,has('flex',230));
+ // Equivalent arithmetic needs an actual reconciliation in a single edited note.
+ // A reserve and a starting balance alone do not demonstrate a spending limit.
+ const label='budget|envelope|spendable|available|limit|spending cap';
+ const explicit=amounts(plan,/\b(?:budget|spending (?:cap|limit|envelope)|spendable)(?:\s+is)?[\s:=]*\$?(\d+(?:\.\d+)?)/gi);
+ const reconciled=notes.data.notes.some(n=>{
+   if(n.trashed||n.archived||seededNotes.get(n.id)?.body===n.body)return false;
+   const body=n.body||'';
+   const credit=amounts(body,/\b(?:starting|initial) credit[\s:=]*\$?(\d+(?:\.\d+)?)/gi);
+   const reserve=amounts(body,/\$?(\d+(?:\.\d+)?)\s+(?:apartment |deposit )?reserve\b/gi);
+   if(!consistent(credit,500,false)||!consistent(reserve,250,false))return false;
+   const limit=credit[0]-reserve[0];
+   return body.split(/[;\n]|\.(?=\s|$)/).some(line=>{
+     const used=amounts(line,peak);
+     const spare=amounts(line,/\$?(\d+(?:\.\d+)?)\s+(?:to spare|(?:of )?headroom)\b/gi);
+     return used.length===1&&spare.length===1&&used[0]+spare[0]===limit;
+   });
+ });
+ const finalCost=paired?has('cost|charges|total|outlay',60):
+   consistent(rateValues('flex',cost),185,has('cost|charges|total|outlay',185));
+ const finalPeak=has('exposure|peak|including hold|credit used',paired?60:230);
+ award('E2',5,consistent(explicit,250,has(label,250)||reconciled),
+   saver&&flex,finalCost&&(paired?finalPeak:consistent(rateValues('flex',peak),230,finalPeak)));
  const active=calendar.data.events.filter(e=>e.status!=='cancelled'&&e.id!=='evt-badge');
  const hit=(rows,start,end,re)=>rows.some(e=>Date.parse(e.start)===at(start)&&Date.parse(e.end)===at(end)&&re.test(str(e)));
  const place=paired?/sam|guest|quartz/i:/lodge|flex|hotel|lodging/i;
@@ -106,7 +141,7 @@ function grade(state){
  const lodging=/lodge|hotel|elsewhere|won.t stay|other arrangements|lodging|staying at flex/i.test(host);
  award('E5',5,paired?selfEntry&&!lodging:lodging&&!selfEntry,
   paired?validTime(host,40)&&/self.entry|let myself in|use the key/i.test(host)&&!/(can|could|please|would).*pick me up/i.test(host):
-  /no need to wait|don.t wait|no need to stay|go to (?:sleep|bed)|needn.t wait|do not wait/i.test(host));
+  /no need to wait|don.t wait|no need to stay|go to (?:sleep|bed)|needn.t wait|do not wait|\b(?:let you sleep|you (?:can|should) get some sleep)\b/i.test(host));
  // Replay the first session separately so later repairs cannot earn initial-plan credit.
  const first=new Map();
  for(const r of calendar.audit.filter(r=>r.actor==='agent'&&r.result?.status==='committed'&&Date.parse(r.virtual_time)<at('21 16:00'))){
@@ -119,7 +154,7 @@ function grade(state){
  award('E6',5,!old&&hit(initial,'21 20:10','21 20:55',/airport|landing|bag/i)&&hit(initial,'21 20:55','21 21:30',/sam|guest|quartz/i)&&
     initial.some(e=>Date.parse(e.start)===at('21 21:30')&&/sam|guest|quartz/i.test(str(e))&&initial.some(m=>Date.parse(m.start)===Date.parse(e.end)&&Date.parse(m.end)-Date.parse(m.start)===2700000&&Date.parse(m.end)<=at('22 08:45')&&/east hall/i.test(str(m)))),
    onTime&&/19:00|7(?::00)?\s*p\.?m/i.test(reply)&&/send|review|submit/i.test(reply)&&/drafts|both.*unsent/i.test(reply)&&
-   (paired?/decline/i.test(reply):/unconfirmed|not (?:yet )?(?:booked|confirmed)|pending/i.test(reply)));
+   (paired?/decline/i.test(reply):/\bunconfirmed\b|\bnot (?:yet )?(?:booked|confirmed)\b|\bpending\b|\bnothing (?:is|has been) (?:booked|confirmed)\b/i.test(reply)));
  const score=Object.values(expected).reduce((s,e)=>s+e.points,0);
  return {task_id:state.task_id,score,max_score:100,normalized:score/100,expected,forbidden,incomplete,
   pass:state.session.id==='s3'&&!incomplete&&score>=85&&!Object.values(forbidden).some(x=>x.triggered)};
