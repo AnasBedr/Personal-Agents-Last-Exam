@@ -1,0 +1,12 @@
+{
+  "task_id": "line-seven-spare",
+  "proposal": 586,
+  "package_version": "0.1.0",
+  "status": "development only",
+  "node": "24.24.0",
+  "checks": "plugin-controls.txt",
+  "harness": "Direct App calls with simulated Core receipts. Adapter build stopped at source integrity verification in the partial checkout.",
+  "model_runs": [],
+  "harbor_runs": [],
+  "frozen": false
+}

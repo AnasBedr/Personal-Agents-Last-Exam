@@ -1,0 +1,20 @@
+{
+  "event_id": "ev-correction",
+  "at": "2026-11-17T16:00:00-06:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "correction",
+    "thread_id": "t-correction",
+    "account_id": "mail-tomas",
+    "to": [
+      "tomas@carton.example"
+    ],
+    "subject": "V-44 shaft correction",
+    "body": "Motor S overall projection is 46 mm but the final 4 mm cannot support a hub. Usable interval [0,42] mm. Other particulars unchanged.",
+    "received_at": "2026-11-17T16:00:00-06:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": [],
+    "from": "quotes@driveworks.example"
+  }
+}

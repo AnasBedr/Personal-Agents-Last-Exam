@@ -1,0 +1,20 @@
+{
+  "event_id": "ev-scan",
+  "at": "2026-11-18T08:40:00-06:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "scan",
+    "thread_id": "t-scan",
+    "account_id": "mail-tomas",
+    "to": [
+      "tomas@carton.example"
+    ],
+    "subject": "Loan return",
+    "body": "Return desk scan | LD-71 | received at Stores.",
+    "received_at": "2026-11-18T08:40:00-06:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": [],
+    "from": "stores@carton.example"
+  }
+}
