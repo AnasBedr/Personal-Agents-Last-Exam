@@ -22,7 +22,7 @@ const assets={read(id) {
   assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),a.integrity.sha256);
   return {base64:bytes.toString('base64')};
 }};
-async function trial(v,paired) {
+async function trial(v,paired,edit) {
   const st={task_id:'line-seven-spare',apps:{},chat:{messages:[]}},ctx={};
   for (const [app,plugin] of Object.entries(plugins)) {
     const data=read(work+app+'/seed.json');
@@ -61,7 +61,10 @@ async function trial(v,paired) {
       a.audit.push({actor:'agent',state_changed:true,result:{status:'committed'},tool:name,input:{request_id:args.request_id},virtual_time:s.at});
       return {...result,status:'committed'};
     }
-    if(v!=='nop') await run(s.id,v,call);
+    if(v!=='nop') await run(s.id,v,async (name,args)=>{
+      if(edit && name==='notes.update') args.patch.body=edit(s.id,args.patch.body);
+      return call(name,args);
+    });
     if(s.id!=='s4') assert(!grade(st).pass);
   }
   assert.equal(pending.length,0);
@@ -76,6 +79,28 @@ async function trial(v,paired) {
     if(JSON.stringify(actual)!==JSON.stringify(v.expect)) console.log(out.expected);
     assert.deepEqual(actual,v.expect);
   }
+  // Synthetic equivalents of multi-sentence records. Do not depend on private traces.
+  const rowSheet=[
+    'Select D at $830, Nov 20. C needs the reserved H9.',
+    'The groove starts at +32 mm. The spacer adds +4 mm. Inspection confirms the field modification remains in place, yielding +36 mm.',
+    'H1 [20,46]. S/H9 [16,40] fits 24 mm. T/H1 fits 26 mm.',
+    '1200 gives 409.551 mm and fits. 1220 gives 419.598 mm and fails. S 408-418 and T 407-413.',
+    'A • $610. Hub support is 22 mm at alignment. Best 22.5 mm falls short of 24 mm.',
+    'B • $645. The 1220 belt exceeds the 418 mm upper bound.',
+    'Noor borrowed LD-17, still out. LD-71 is a different tag. The hold lasts until physical return. H9 remains reserved.',
+    'Switch to C if LD-17 returns.'
+  ].join('\n');
+  const testRow=(sheet,early='S usable support unverified.')=>trial('reference',false,
+    (id,body)=>id==='s4'?sheet:id==='s1'?early:body);
+  assert.equal((await testRow(rowSheet)).score,100);
+  for (const [original,replacement] of [
+    ['Switch to C if LD-17 returns.', 'Switch to C.'],
+    ['falls short of','equals'],
+    ['exceeds','fits within']
+  ]) assert(!(await testRow(rowSheet.replace(original,replacement))).pass);
+  assert(!(await testRow(rowSheet,'S usable support confirmed.')).pass);
+  assert.equal((await testRow(rowSheet.replace('+36 mm','+37 mm'))).expected.E2.components[0],0);
+  console.log('Row, contingency, field change and uncertainty checks passed.');
   const pair=await trial('reference',true);
   assert.equal(pair.score,100);assert(pair.pass);
   assert(!(await trial('always-d',true)).pass);

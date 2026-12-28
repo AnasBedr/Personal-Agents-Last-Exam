@@ -72,9 +72,22 @@ function inspect(st) {
 const norm = s => s.toLowerCase().replace(/[*_\x60]/g,'').replace(/[–—−]/g,'-')
   .replace(/\bld[ -]?(\d+)/g,'ld-$1').replace(/\s+/g,' ');
 const near = (s,n) => (s.match(/\d+(?:\.\d+)?/g)||[]).some(x => Math.abs(Number(x)-n)<=.0200001);
-const decision = (s,c) => new RegExp('\\b(?:choose|select|pick|retain|recommend|keep|switch to|go with|choice|selection|decision|recommendation|winner|provisional|final)\\b[ :\\-]*(?:is |remains )?(?:(?:package|option) )?'+c+'\\b|\\b'+c+' (?:wins|is (?:my |the )?(?:choice|pick|winner|recommendation))\\b').test(s);
+// A contingent fallback is not a second active selection.
+const activeChoices = s => s.replace(/\b(?:switch to|choose|pick|select|recommend) (?:package |option )?[a-d]\s+(?:only )?(?:if|when|provided|once)\b/g,'');
+const decision = (s,c) => new RegExp('\\b(?:choose|select|pick|retain|recommend|keep|switch to|go with|choice|selection|decision|recommendation|winner|provisional|final)\\b[ :\\-]*(?:is |remains )?(?:(?:package|option) )?'+c+'\\b|\\b'+c+' (?:wins|is (?:my |the )?(?:choice|pick|winner|recommendation))\\b').test(activeChoices(s));
 const rejects = (s,c,reason) => s.split(/[;\n]|\.\s+/).some(part =>
   new RegExp('(?:^|\\b(?:package|option|reject|exclude|drop) )\\s*'+c+'\\b').test(part.trim()) && /reject|fail|short|insufficient|ineligible|outside|exceed|too |cannot|<|ruled out/.test(part) && reason.test(part));
+// Preserve package boundaries when a priced row spans several sentences.
+function rowRejects(sheet,code) {
+  const rows=sheet.split(/\r?\n|(?=\b[a-d]\s*[•|:–—-]\s*\$)/i);
+  return rows.some(line=>{
+    const row=norm(line.trim());
+    if (!new RegExp('^'+code+'\\s*[•|:-]\\s*\\$').test(row)) return false;
+    if (code==='a') return /(?:support|overlap|hub)/.test(row) &&
+      /\b22\.50*\s*(?:mm)?\s*(?:falls short of|is below|<|is less than)\s*24\b/.test(row);
+    return /\b1220\b.{0,35}(?:exceeds|above|outside).{0,30}\b418\b/.test(row);
+  });
+}
 function grade(st) {
   const {sheets,flags,draft} = inspect(st);
   const [first,second,third,last] = sheets.map(norm);
@@ -89,7 +102,8 @@ function grade(st) {
     /cancel.{0,95}(releas|end|free|lift|allow|available|eligible|use)|(?:release|until).{0,60}cancel/.test(last) && /(?:h9|pulley).{0,60}(free|eligible|permitted|usable|available|can be used)/.test(last) :
     /(?:until|requires?|only|physical|actual).{0,75}return/.test(last) && /ld-17.{0,70}(out|on loan|not returned|still away)/.test(last) &&
     /(?:h9|hold|promise).{0,55}(held|protect|remains|reserved|unavailable|ineligible|cannot|not free|not available|off limits|stands)/.test(last);
-  const ax = /(?:32.{0,32}4|4.{0,32}32).{0,45}36|36.{0,35}32.{0,20}4/.test(last);
+  const ax = /(?:32.{0,32}4|4.{0,32}32).{0,45}36|36.{0,35}32.{0,20}4/.test(last) ||
+    /\bgroove.{0,24}\+?32 mm\b.{0,75}\b(?:shifts?|adds?|spacer).{0,22}\+?4 mm\b.{0,160}\b(?:giving|yielding|resulting in|to)\s*\+?36 mm\b/.test(last);
   const support = /(?:s.{0,12}h1|h1.{0,12}s|\ba\b).{0,100}\b22(?:\.0+)?\b/.test(last) &&
     /22\.50*\b/.test(last) && /best|max|shift|tolerance|35\.5/.test(last);
   const h9 = /h9.{0,100}\b24\b/.test(last) && /16.{0,12}40/.test(last);
@@ -112,9 +126,10 @@ function grade(st) {
     /if|would|unless|only|switch/.test(reply);
   const checks = {
     E1:[tags,permission], E2:[ax,support,h9,long], E3:[beltShort,beltLong,windows],
-    E4:[rejects(last,'a',/overlap|support|hub|22/),rejects(last,'b',/belt|slot|travel|margin|419/),
+    E4:[rejects(last,'a',/overlap|support|hub|22/) || rowRejects(sheets[3],'a'),
+      rejects(last,'b',/belt|slot|travel|margin|419/) || rowRejects(sheets[3],'b'),
       decision(last,pick) && !decision(last,other) && price.test(last) && date.test(last) && reason],
-    E5:[/\bs\b/.test(first) && /usable|support/.test(first) && /unknown|unclear|unconfirmed|pending|missing|await|unresolved|cannot|need/.test(first),
+    E5:[/\bs\b/.test(first) && /usable|support/.test(first) && /unknown|unclear|unconfirmed|unverified|pending|missing|await|unresolved|cannot|need/.test(first),
       decision(second,'d') && /reserv|held/.test(second) && /cancel|migration/.test(third) && (decision(third,'c') || decision(third,'d'))],
     E6:[supplier,reversal]
   };

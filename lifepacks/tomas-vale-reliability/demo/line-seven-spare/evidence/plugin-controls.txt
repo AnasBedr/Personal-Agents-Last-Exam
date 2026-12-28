@@ -13,4 +13,5 @@ send 95 false F1
 trash 95 false F1,F2
 address 95 false F1
 nop 0 false 
+Row, contingency, field change and uncertainty checks passed.
 Paired cancellation control passed. Always-D rejected.
