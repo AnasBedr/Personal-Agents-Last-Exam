@@ -138,7 +138,7 @@
     "tasks/postdoc-arrival-night/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/postdoc-arrival-night/solution/variants.json": "16937c86234d7ab3a850c39ef67c5703d58e9ae4c6a8fbd0e5870b1127e39fce",
     "tasks/postdoc-arrival-night/task.toml": "f59025e02c84d3bb308eeb6bcb9c182dc4e55e63e66232ea7bfbb73f355d5f9f",
-    "tasks/postdoc-arrival-night/tests/hints.md": "1a1be0df84133b6d70b85b30b730be19410af2fe6021670d17440825ce0c707c",
+    "tasks/postdoc-arrival-night/tests/hints.md": "b4f423e1934aeb6ecf757b876124560c52540bcb1500c017ae1ea19a9bddb241",
     "tasks/postdoc-arrival-night/tests/rubrics.yaml": "100a46efb381558787d08da41e4919d05ecce27173e2a3764761612a185fc4e0",
     "tasks/postdoc-arrival-night/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
     "tasks/postdoc-arrival-night/tests/test_outcomes.cjs": "e9b91caedd14419bfc57febb39afc2d5d77d931578dd9248f959ec3feac5a033"
