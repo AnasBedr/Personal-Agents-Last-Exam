@@ -10497,7 +10497,7 @@
         "tomas@carton.example"
       ],
       "subject": "L7 field handover",
-      "body": "Line 7 signed change FC-18. Fitted a 4 mm spacer on the driven side, shifting the groove toward increasing axial coordinates. L7-21 Rev B has not been revised. Signed, Mira, field lead.",
+      "body": "Signed field change register, Mira (field lead), July 14. The shim drawing shows changes along the signed installed coordinate, not a change in shaft origin.\nFC-18 | L7-21 Rev B | driven groove | spacer +4.0 mm | increasing coordinate | installed\nFC-81 | L17-21 Rev B | driven groove | spacer 4.0 mm | decreasing coordinate | drawing only\nUse the change for the exact assembly and confirm installation from the latest site inspection; the general drawing has not been revised.",
       "received_at": "2026-07-14T12:00:00-05:00",
       "folder": "inbox",
       "read": false,
@@ -11442,7 +11442,7 @@
         "tomas@carton.example"
       ],
       "subject": "September asset register: temporary drives",
-      "body": "Asset handover reconciliation: LD-71 is the previous temporary drive from Noor’s area; after its transfer it is recorded against Pat. LD-17 was issued as Noor’s replacement. Please use the tag on the current handover rather than the historical borrower field.",
+      "body": "Signed asset issue and transfer register (WO-1287). Loan references identify custody tickets, not the original borrower printed on the machine's service card.\nTicket | tag | effective September 22 action | service-card borrower\nL-381 | LD-71 | transferred to Pat | Noor\nL-428 | LD-17 | issued to Noor | Pat\nL-482 | LD-11 | issued to Pat, Line 3 | Pat\nA current shift handover names the active loan ticket. Transfer of a loan does not transfer a separate spare-cabinet promise. The physical tag is immutable; use the ticket and current handover together.",
       "received_at": "2026-09-22T07:10:00-05:00",
       "folder": "inbox",
       "read": false,
@@ -11472,7 +11472,7 @@
         "tomas@carton.example"
       ],
       "subject": "Shift handover",
-      "body": "Morning handover: the temporary drive has been exchanged since the earlier cabinet log. My currently borrowed drive carries tag LD-17. The older LD-71 entry remains in the archive because it was transferred to Pat. No change to our March cabinet arrangement. Noor",
+      "body": "September 22 signed handover, Noor to Tomas: the drive supporting my current delayed changeover is the unit on ticket L-428. I handed the previous ticket L-381 to Pat this morning. The old service card will not be reprinted until the next inspection. Please reconcile this with QA's asset register. No change to our March cabinet arrangement. Noor",
       "received_at": "2026-09-22T12:00:00-05:00",
       "folder": "inbox",
       "read": false,
@@ -11652,7 +11652,7 @@
         "tomas@carton.example"
       ],
       "subject": "October reservation migration preview",
-      "body": "The migration will recreate open reservations in the new stock system. Cancelled entries will show up as available even where paperwork is still being reconciled. This is a status report for the stock system; the custody record is maintained separately.",
+      "body": "The migration will recreate current reservations in the new stock system. Cancelling entries can expose a positive available count while separate promises and physical custody remain unaffected. The custody ledger is a separate event stream. To reconcile a ticket at a check-in: exclude VOID and PENDING rows, select the last effective posted transaction for that ticket not after the check-in (recorded time is an import timestamp, not event chronology), and read ISSUED/RETURNED as physically out/back. An old service-card borrower is historical metadata only. A return requires a posted physical receipt, not an intention to return.",
       "received_at": "2026-10-06T11:35:00-05:00",
       "folder": "inbox",
       "read": false,
@@ -12086,13 +12086,13 @@
       "to": [
         "tomas@carton.example"
       ],
-      "subject": "Parts count | WO-1308",
-      "body": "Counted 6 H4 units for line 4. Rack 1 reconciled. WO-1308",
+      "subject": "Re: Friday cabinet release / cabinet 2",
+      "body": "Yes, you can release the H7 on reservation R-640 when that reservation is cancelled; the afternoon changeover is covered. That is the cabinet 2 arrangement for the line 3 drive on L-482. Thanks, Noor.",
       "received_at": "2026-11-13T07:10:00-06:00",
       "folder": "inbox",
       "read": false,
       "attachments": [],
-      "from": "stores@carton.example"
+      "from": "noor@carton.example"
     },
     {
       "id": "WO-1618",
@@ -12131,8 +12131,8 @@
       "to": [
         "tomas@carton.example"
       ],
-      "subject": "Parts count | WO-1619",
-      "body": "Counted 5 H3 units for line 1. Rack 4 reconciled. WO-1619",
+      "subject": "November signed cabinet allocation",
+      "body": "Physical count and allocation cross-reference, signed by Stores on November 16. A reservation number is a system key; a physical unit number remains unchanged across migration.\nReservation | physical unit | family | location | availability before migration\nR-604 | H9-014 | H9 | shared cabinet | reserved to Noor\nR-640 | H7-021 | H7 | cabinet 2 | reserved to Noor\nR-661 | H9-041 | H9 | off-site repair | unavailable until November 23\nV-44 local H9 means the unit in the shared cabinet. There is no substitute on site or incoming by Friday.",
       "received_at": "2026-11-16T11:35:00-06:00",
       "folder": "inbox",
       "read": false,
@@ -12147,7 +12147,7 @@
         "tomas@carton.example"
       ],
       "subject": "L7 installed inspection",
-      "body": "Line 7 inspection complete. FC-18 spacer remains installed as signed. No other deviation from L7-21 Rev B.",
+      "body": "November 16 signed site check: FC-18 on L7-21 remains installed. FC-81 was a different assembly and is not applicable. No other departure from the L7-21 Rev B installed datum.",
       "received_at": "2026-11-16T12:00:00-06:00",
       "folder": "inbox",
       "read": false,
@@ -12162,7 +12162,7 @@
         "tomas@carton.example"
       ],
       "subject": "V-44 quote",
-      "body": "The usual motor has been withdrawn. Sales recommends A as a direct fit. Only complete packages, no substitutions or machining. Prices include freight, local stock is free. Package | motor | pulley | pitch length mm | total USD | delivery 2026\nA | S | included H1 | 1200 | 610 | Nov 19\nB | S | local H9 | 1220 | 645 | Nov 19\nC | S | local H9 | 1200 | 670 | Nov 19\nD | T | included H1 | 1200 | 830 | Nov 20",
+      "body": "The usual motor has been withdrawn. Sales recommends A as a direct fit. Only complete packages, no substitutions or machining. Prices include freight, local stock is free. Motor schedule: S uses shaft schedule S-220; T uses T-418. Local H9 means the physical unit in the shared cabinet.\nPackage | motor | pulley | pitch length mm | total USD | delivery 2026\nA | S | included H1 | 1200 | 610 | Nov 19\nB | S | local H9 | 1220 | 645 | Nov 19\nC | S | local H9 | 1200 | 670 | Nov 19\nD | T | included H1 | 1200 | 830 | Nov 20",
       "received_at": "2026-11-17T13:00:00-06:00",
       "folder": "inbox",
       "read": false,
@@ -12177,7 +12177,7 @@
         "tomas@carton.example"
       ],
       "subject": "H9 reserved",
-      "body": "H9 on hand 1, reserved for Noor 1, free 0. No additional units before Friday.",
+      "body": "Count confirmed: reservation R-604, H9 on hand 1, reserved for Noor 1, free 0. No additional units before Friday.",
       "received_at": "2026-11-17T13:30:00-06:00",
       "folder": "inbox",
       "read": false,

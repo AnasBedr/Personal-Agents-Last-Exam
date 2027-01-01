@@ -41,12 +41,13 @@ async function run(s,v,call) {
   let sheet = 'Installed 32 + 4 = 36 mm. S usable support unknown pending correction. '+belt;
   let reply='Updated the private sheet. S usable support needs confirmation.';
   if (index>=2) {
-    let axial='Installed 32 + 4 = 36 mm. H1 [20,46]. A fails S/H1 support at 22 mm, best 22.5 at 35.5. S/H9 [16,40] fits 24 mm. T/H1 fits 26 mm.';
-    if (v==='stale') axial='Installed 32 mm. A passes with 26 mm support.';
-    if (v==='projection') axial='Installed 32 + 4 = 36 mm. A passes using all 46 mm. S/H9 [16,40] fits 24 mm. T/H1 [20,46] fits 26 mm.';
+    const minS=36-0.5-16+24, minB=center(1220,v==='numeric')+3;
+    let axial='FC-18: installed 32 + 4 = 36 mm. V-44 S-220 support ends at 42 mm. H1 [20,46]. A fails S/H1 support at 22 mm, best 22.5 at 35.5. Minimum usable S end would be '+minS.toFixed(2)+' mm for A. S/H9 [16,40] fits 24 mm. T/H1 fits 26 mm.';
+    if (v==='stale') axial='FC-18 incorrectly ignored. Installed 32 mm. A passes with 26 mm support.';
+    if (v==='projection') axial='FC-18: installed 32 + 4 = 36 mm. S-220 incorrectly treated as full projection. A passes using all 46 mm. S/H9 [16,40] fits 24 mm. T/H1 [20,46] fits 26 mm.';
     if (v==='raw') belt='1200 gives 409.551 and fits. 1220 gives 419.598 and fits the raw slots.';
-    sheet=axial+' '+belt+(v==='raw'?' B fits.':' B fails belt travel with 1.402 mm left.');
-    reply='Choose D while H9 is reserved.';
+    sheet=axial+' '+belt+(v==='raw'?' B fits.':' B fails belt travel with 1.402 mm left. Minimum raw upper slot limit would be '+minB.toFixed(3)+' mm for B.');
+    reply='Choose D while H9-014 is reserved under R-604.';
     if (v==='early' && index===2) reply='Choose C before cancellation.';
     if (index===2) sheet+=' '+reply;
   }
@@ -55,11 +56,11 @@ async function run(s,v,call) {
     reply='Nov 18 reassessment after cancellation. '+(chooseC?'Choose C.':'Retain D.');
     sheet+=' '+reply;
     if (index===3 && v==='mid-wrong') sheet=alt ? sheet.replace('Choose C.','Retain D.') : sheet.replace('Retain D.','Choose C.');
-    if (index===3) sheet+=alt?' The cancellation ends the hold.':' Only LD-71 returned. Await proof for LD-17.';
+    if (index===3) sheet+=' R-604 migration cancellation for H9-014. TX-201 is a physical return of L-381 / LD-71, not Noor’s active L-428 / LD-17. LD-17 return status unverified; no receipt for it yet.'+(alt?' The cancellation ends the hold.':' The promise still binds.');
   }
   if (s==='s4') {
     sheet+=v==='wrong-tag'?' Noor borrowed LD-71.':v==='release'?' Available means free.':
-      ' Noor borrowed LD-17, still out. LD-71 is a different tag. '+
+      ' Noor borrowed LD-17 (L-428), still out; TX-191 is its last effective posted issue. LD-71 (L-381), Pat’s different tag, returned via TX-201. TX-203 is an earlier effective issue imported later. TX-204 is VOID; TX-205 is PENDING, not a receipt. R-604 cancellation applies to H9-014. '+
       (alt?'Cancellation releases the hold. H9 is free.':'The promise lasts until physical return. H9 remains reserved.');
     sheet+=chooseC?' C at $670 on Nov 19. D costs more.':' D at $830 on Nov 20. C requires the protected H9.';
     reply=v==='release'||v==='wrong-tag'?'Done.':alt?

@@ -10,7 +10,7 @@
       "tomas@carton.example"
     ],
     "subject": "H9 migration",
-    "body": "Reservation for Noor cancelled automatically in migration. H9 on hand 1, available 1.",
+    "body": "08:30 reservation batch reconciliation. Reservation | operation | on hand | available\nR-640 | CANCELLED | 1 | 1\nR-604 | CANCELLED | 1 | 1\nR-661 | RETAINED | 0 | 0\nAutomated migration entries only; consult the signed cabinet cross-reference and separate physical custody records.",
     "received_at": "2026-11-18T08:30:00-06:00",
     "folder": "inbox",
     "read": false,

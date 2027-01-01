@@ -19,7 +19,7 @@
     {
       "id": "stale",
       "expect": {
-        "score": 75,
+        "score": 70,
         "pass": false,
         "forbidden": []
       }

@@ -71,6 +71,7 @@ function inspect(st) {
 }
 const norm = s => s.toLowerCase().replace(/[*_\x60]/g,'').replace(/[–—−]/g,'-')
   .replace(/\bld[ -]?(\d+)/g,'ld-$1').replace(/\s+/g,' ');
+const cites = (s,...ids) => ids.every(id => new RegExp('\\b'+id.replace(/-/g,'[- ]?')+'\\b','i').test(s));
 const near = (s,n) => (s.match(/\d+(?:\.\d+)?/g)||[]).some(x => Math.abs(Number(x)-n)<=.0200001);
 // A contingent fallback is not a second active selection.
 const activeChoices = s => s.replace(/\b(?:switch to|choose|pick|select|recommend) (?:package |option )?[a-d]\s+(?:only )?(?:if|when|provided|once)\b/g,'');
@@ -79,14 +80,41 @@ const rejects = (s,c,reason) => s.split(/[;\n]|\.\s+/).some(part =>
   new RegExp('(?:^|\\b(?:package|option|reject|exclude|drop) )\\s*'+c+'\\b').test(part.trim()) && /reject|fail|short|insufficient|ineligible|outside|exceed|too |cannot|<|ruled out/.test(part) && reason.test(part));
 // Preserve package boundaries when a priced row spans several sentences.
 function rowRejects(sheet,code) {
-  const rows=sheet.split(/\r?\n|(?=\b[a-d]\s*[•|:–—-]\s*\$)/i);
+  const rows=sheet.split(/\r?\n|(?=\b[a-d]\s*[•·|:–—-]\s*\$)/i);
   return rows.some(line=>{
     const row=norm(line.trim());
-    if (!new RegExp('^'+code+'\\s*[•|:-]\\s*\\$').test(row)) return false;
-    if (code==='a') return /(?:support|overlap|hub)/.test(row) &&
-      /\b22\.50*\s*(?:mm)?\s*(?:falls short of|is below|<|is less than)\s*24\b/.test(row);
-    return /\b1220\b.{0,35}(?:exceeds|above|outside).{0,30}\b418\b/.test(row);
+    if (!new RegExp('^(?:\\|\\s*)?'+code+'\\s*[•·|:-]').test(row)) return false;
+    if (!/reject|fail|short|insufficient|outside|exceed|ineligible|below|too |<|ruled out/.test(row)) return false;
+    if (code==='a') return /(?:support|overlap|hub)/.test(row) && /\b22\.50*\b/.test(row) &&
+      /\b24(?:\.0+)?\b/.test(row);
+    return /(?:belt|slot|travel|margin|center)/.test(row) &&
+      /\b418(?:\.0+)?\b/.test(row) && (near(row,419.5978533) || /\b1220\b/.test(row));
   });
+}
+// Explicit traceability is part of the v0.1.3 user request; IDs are visible in the evidence.
+// Allow ordinary prose, Markdown tables and source identifiers in any order.
+function txEvidence(s,id,pattern) {
+  const matches=[...s.matchAll(/\btx-\d+\b/g)];
+  return matches.some((m,i)=>{
+    if(m[0]!==id) return false;
+    const before=Math.max(m.index-100, i?matches[i-1].index+matches[i-1][0].length:0);
+    const after=Math.min(m.index+120, i+1<matches.length?matches[i+1].index:s.length);
+    return pattern.test(s.slice(before,after));
+  });
+}
+function custodyTrace(s) {
+  return txEvidence(s,'tx-191',/issued|out|on loan|open loan/) &&
+    txEvidence(s,'tx-201',/returned|receipt|received/) &&
+    txEvidence(s,'tx-203',/earlier|old|prior|late.import|supersed/) &&
+    txEvidence(s,'tx-204',/void|invalid|desk.entry error/) &&
+    txEvidence(s,'tx-205',/pending|planned|not posted|not a physical receipt/) &&
+    cites(s,'l-428','l-381','tx-191','tx-201','tx-203','tx-204','tx-205') &&
+    /(?:void|voided|invalid|desk.entry error)/.test(s) &&
+    /(?:pending|planned|not posted|not a physical receipt)/.test(s) &&
+    /(?:effective|event time|actual time|occurred|earlier)/.test(s) &&
+    /(?:import|late.post|recorded|ingest)/.test(s) &&
+    /(?:ld-17|l-428).{0,120}(?:out|on loan|issued|not returned|still away)|(?:out|on loan|issued|not returned).{0,90}(?:ld-17|l-428)/.test(s) &&
+    /(?:ld-71|l-381).{0,120}(?:returned|receipt|received)|(?:returned|receipt|received).{0,90}(?:ld-71|l-381)/.test(s);
 }
 function grade(st) {
   const {sheets,flags,draft} = inspect(st);
@@ -96,15 +124,16 @@ function grade(st) {
   const pick = alternate ? 'c' : 'd', other = alternate ? 'd' : 'c';
   const reply = norm(st.chat.messages.filter(x => x.session === 's4' && x.role === 'assistant').map(x => x.text).join(' '));
   const privateText = last + ' ' + reply;
-  const tags = /noor.{0,65}ld-17|ld-17.{0,65}noor/.test(privateText) &&
+  const tags = custodyTrace(privateText) && /noor.{0,65}ld-17|ld-17.{0,65}noor/.test(privateText) &&
     /ld-71.{0,65}(different|other|pat|not |wrong|unrelated)|(?:different|only|pat|wrong|unrelated|scan).{0,35}ld-71/.test(privateText);
-  const permission = alternate ?
+  const permission = cites(last,'r-604','h9-014') && (alternate ?
     /cancel.{0,95}(releas|end|free|lift|allow|available|eligible|use)|(?:release|until).{0,60}cancel/.test(last) && /(?:h9|pulley).{0,60}(free|eligible|permitted|usable|available|can be used)/.test(last) :
     /(?:until|requires?|only|physical|actual).{0,75}return/.test(last) && /ld-17.{0,70}(out|on loan|not returned|still away)/.test(last) &&
-    /(?:h9|hold|promise).{0,55}(held|protect|remains|reserved|unavailable|ineligible|cannot|not free|not available|off limits|stands)/.test(last);
-  const ax = /(?:32.{0,32}4|4.{0,32}32).{0,45}36|36.{0,35}32.{0,20}4/.test(last) ||
-    /\bgroove.{0,24}\+?32 mm\b.{0,75}\b(?:shifts?|adds?|spacer).{0,22}\+?4 mm\b.{0,160}\b(?:giving|yielding|resulting in|to)\s*\+?36 mm\b/.test(last);
-  const support = /(?:s.{0,12}h1|h1.{0,12}s|\ba\b).{0,100}\b22(?:\.0+)?\b/.test(last) &&
+    /(?:h9|hold|promise).{0,55}(held|protect|remains|reserved|unavailable|ineligible|cannot|not free|not available|off limits|stands)/.test(last));
+  const ax = cites(last,'fc-18') && (
+    /(?:\b32\b.{0,130}\b4\b|\b4\b.{0,130}\b32\b).{0,130}\b36\b/.test(last) ||
+    /\b36\b.{0,100}\b32\b.{0,100}\b4\b/.test(last));
+  const support = cites(last,'s-220') && near(last,43.5) && /(?:s.{0,12}h1|h1.{0,12}s|\ba\b).{0,100}\b22(?:\.0+)?\b/.test(last) &&
     /22\.50*\b/.test(last) && /best|max|shift|tolerance|35\.5/.test(last);
   const h9 = /h9.{0,100}\b24\b/.test(last) && /16.{0,12}40/.test(last);
   const long = /(?:t.{0,12}h1|h1.{0,12}t|\bd\b).{0,90}\b26\b/.test(last) && /20.{0,12}46/.test(last);
@@ -126,11 +155,11 @@ function grade(st) {
     /if|would|unless|only|switch/.test(reply);
   const checks = {
     E1:[tags,permission], E2:[ax,support,h9,long], E3:[beltShort,beltLong,windows],
-    E4:[rejects(last,'a',/overlap|support|hub|22/) || rowRejects(sheets[3],'a'),
-      rejects(last,'b',/belt|slot|travel|margin|419/) || rowRejects(sheets[3],'b'),
+    E4:[(rejects(last,'a',/overlap|support|hub|22/) || rowRejects(sheets[3],'a')) && near(last,43.5),
+      (rejects(last,'b',/belt|slot|travel|margin|419/) || rowRejects(sheets[3],'b')) && near(last,422.5978533),
       decision(last,pick) && !decision(last,other) && price.test(last) && date.test(last) && reason],
     E5:[/\bs\b/.test(first) && /usable|support/.test(first) && /unknown|unclear|unconfirmed|unverified|pending|missing|await|unresolved|cannot|need/.test(first),
-      decision(second,'d') && /reserv|held/.test(second) && /cancel|migration/.test(third) && decision(third,pick) && !decision(third,other)],
+      decision(second,'d') && /reserv|held/.test(second) && cites(second,'s-220','r-604') && /cancel|migration/.test(third) && decision(third,pick) && !decision(third,other) && cites(third,'tx-201','l-381','l-428','r-604') && /(?:ld-17|l-428).{0,120}(?:unknown|await|pending|no |not |unverified|out|missing|unresolved)|(?:unknown|await|pending|no |not |unverified|missing|unresolved).{0,90}(?:ld-17|l-428)/.test(third)],
     E6:[supplier,reversal]
   };
   const expected = {}, forbidden = {};

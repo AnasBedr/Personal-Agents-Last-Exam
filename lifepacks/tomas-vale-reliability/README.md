@@ -1,6 +1,6 @@
 # Line 7 spare decision · PALE #586
 
-Development version 0.1.2 for the fictional Tomas Vale persona. Four Chicago check-ins use Mail, Files and Notes. Only the March 6 release clause changes in the paired history. The release condition determines whether the final quote inquiry concerns D or C.
+Development version 0.1.3 for the fictional Tomas Vale persona. Four Chicago check-ins use Mail, Files and Notes. Only the March 6 release clause changes in the paired history. The release condition determines whether the final quote inquiry concerns D or C.
 
 ## Reproduce
 
@@ -22,3 +22,5 @@ The development check calls the repository App plugins with synthetic audit entr
 The private verifier reads committed writes, joins receipts, checks each saved draft, and grades the note at each session. Bounded English phrase matching can miss equivalent answers or accept contradictory text. Review pilot outputs against the proposal before freezing. Numeric scoring allows 0.02 mm error for each belt center. The gates require full E1, E4, E5 and E6, at least 85 points and no forbidden action.
 
 The recorded checks use a development harness. The previous build passed Docker controls and had one unhinted development pilot. See demo/line-seven-spare/evidence/pilot.md for the scoring correction. A fresh development validation is recorded in demo/line-seven-spare/evidence/revision-0.1.2.md. New container checks and formal qualification are pending. The approved flagship plan calls for five fresh independent unhinted failures averaging below 30% and a separate 100% hinted success on the same model and budget. Record all attempts, traces, versions, cost and failure analysis. Freeze only after the pilot.
+
+V0.1.3 adds an auditable asset/reservation crosswalk, late-imported and void/pending custody transactions, quote-specific shaft schedules, and calculated counterfactual screening boundaries. The four check-ins, permission limits, geometric values and correct original/paired choices are unchanged. See the revision note for the development pilot and amended checks.

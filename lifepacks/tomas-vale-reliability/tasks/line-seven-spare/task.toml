@@ -7,7 +7,7 @@ schema_version = "1.4"
 
 [task]
 name = "pale/line-seven-spare"
-version = "0.1.2"
+version = "0.1.3"
 description = "Screen Line 7 drive packages under a shared stock agreement"
 authors = []
 keywords = ["work-business", "personal-agent"]
