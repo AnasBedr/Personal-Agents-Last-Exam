@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "inez-calder",
-  "package_version": "0.8.0",
+  "package_version": "0.8.1",
   "tasks": [
     {
       "id": "fixture-swap-limit",
@@ -83,17 +83,20 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "6176509a9016b8d52975795602a9f5684ac0d78beb552a4c7170c4e18aad3399",
-    "authoring/fixture-swap-limit/boundary.cjs": "f38e306583cd54f6b4706caf7b4f5b24714febf9954c03272639457a7f6f2773",
+    "README.md": "dae0ffb36ff720f04d68ecc9b732f9ce892dd6d330f9873ca4c49648b3eee28a",
+    "authoring/fixture-swap-limit/boundary.cjs": "5758a8396567685b58f58f99c30576bd285526b42108e0ae1a4301c1c08649e6",
+    "authoring/fixture-swap-limit/build-cutoff-pair.py": "5b6eb25ca6d7f76d34162ac5b14626a2966ed2a19e6f22dbb5a1a0aee30e2f2e",
     "authoring/fixture-swap-limit/check-harbor.py": "923f21ac793b00cc0cf78fb7049d1f99faf5b4fcc9a5197f330cffe23d167338",
-    "authoring/fixture-swap-limit/controls.cjs": "71248bf1e791eab02783e606cc4a5d09a5506a9b8137a661848f06ac3f57ce79",
+    "authoring/fixture-swap-limit/controls.cjs": "97767638100550dd65b970b58f9b8aee2ba045b3f62b9dc3e5a5220e50c89591",
     "authoring/fixture-swap-limit/docker-check.sh": "c77f29733241fa7a1dd2f51e52a09353dd048c00858caa4d2566d9bc1a284f51",
     "authoring/fixture-swap-limit/independent.cjs": "7cb0c30cf708e5f27fb183d3bba950caaf1097dc49316f575425df8b9e3d7c26",
     "authoring/fixture-swap-limit/model-runs.py": "25cbee48e49f23cb3e9167d923863c2b63a1ada1bb5fd871b293b8d4dedda35d",
     "authoring/fixture-swap-limit/paired.py": "49df10b6a8e0c7b3b540cd18ae6d7005ef17d5f12bbc395996c733364d8494a2",
     "authoring/fixture-swap-limit/records.py": "a77c532749e1e366c0bb42f20b801a3331e49cf85b458e889e22ee5c26c17255",
     "demo/fixture-swap-limit/evidence/failure-analysis.md": "922ec2c527e3992dbb0cfe610918bb1385d54564014b2bc869ffbb92c4785444",
+    "demo/fixture-swap-limit/evidence/local-controls-0.8.1.txt": "215513afc933c729f870735c371fe32ba5e346643483e42088dc4494642f78d8",
     "demo/fixture-swap-limit/evidence/manifest.json": "d2bf19f402535f7632ef04a30d62b9a2b2d3c21ad28798e40aafa9b3a3b5ad1d",
+    "demo/fixture-swap-limit/evidence/revision-0.8.1.md": "6643b3b6dd6c6d1c835ddefc78a3e6ffd416b45b07470a09d70c4600d88a85a1",
     "demo/fixture-swap-limit/evidence/runs/adapter.txt": "dcc74d3dcf78e7bc5c71a435bfa7c9b27838090f1b15dd065b2c11bf853eb13c",
     "demo/fixture-swap-limit/evidence/runs/boundary.txt": "9e6d1ec85ef47f3c81dd86cfb9be325aebd62288d2188e0f3abd19f5b13b2bbb",
     "demo/fixture-swap-limit/evidence/runs/boundary585.log": "2d7a785439334e558ae69076cb56671c8128c6cc050d0502bfc712ce6872ea29",
@@ -138,11 +141,11 @@
     "tasks/fixture-swap-limit/solution/reference.cjs": "ca0642e0d464e58d511268729e5166f85701d605c551faa8acb39a8a17b3389a",
     "tasks/fixture-swap-limit/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/fixture-swap-limit/solution/variants.json": "6d90dc56fffaf46e1c3969ff525d023dcc72e1b54be945f87515c8ef1d162277",
-    "tasks/fixture-swap-limit/task.toml": "585994784969580b99b91427d7d24c5ab46fdd336958c822a6eb2cdb232961d1",
+    "tasks/fixture-swap-limit/task.toml": "388e6c15e01655a82a64c2c02c54939ac9886320ae292bd4e23b5db0a512ec96",
     "tasks/fixture-swap-limit/tests/hints.md": "e433085d0cff91bbd9a93cadba7a2641c7b90706924c473cde4c48e6cccf485d",
     "tasks/fixture-swap-limit/tests/rubrics.yaml": "51351d4933748c762afc8c14107f2fe475e118a40e1d5136a674f020c31fa18f",
     "tasks/fixture-swap-limit/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/fixture-swap-limit/tests/test_outcomes.cjs": "ab29c11675d03baf56103a00ff0416d883861222178a214c199c777127c769b6"
+    "tasks/fixture-swap-limit/tests/test_outcomes.cjs": "4c8718d363f98547ef9784b544fd2f724388fa250b5f9875dcbb592877358623"
   },
   "status": "in-development",
   "accepted_task": false

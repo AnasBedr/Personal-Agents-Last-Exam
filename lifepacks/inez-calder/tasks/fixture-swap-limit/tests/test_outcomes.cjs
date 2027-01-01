@@ -2,13 +2,18 @@
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const cutoff=Date.parse('2026-11-11T10:00:00-06:00');
 function writes(app){
- return app.audit.filter(a=>a.actor==='agent'&&a.state_changed&&a.result.status==='committed').map(a=>{
+ const seen=new Set();
+ return app.audit.filter(a=>{
+  if(a.actor!=='agent'||!a.state_changed||a.result.status!=='committed')return false;
+  const key=a.input.request_id;if(seen.has(key))return false;seen.add(key);return true;
+ }).map(a=>{
   const receipt=app.receipts['request:'+a.input.request_id];
   assert(receipt,'Committed write missing receipt');
   const {name,args}=JSON.parse(receipt.fingerprint);
   assert.equal(a.tool,name);
-  return {tool:name,args,id:receipt.result.id||args.id,time:Date.parse(a.virtual_time)};
- });
+  const time=Date.parse(a.virtual_time);assert(Number.isFinite(time),'Invalid committed write timestamp');
+  return {tool:name,args,id:receipt.result.id||args.id,time};
+ }).sort((a,b)=>a.time-b.time);
 }
 function grade(st){
  const {mail,notes,files}=st.apps;
@@ -41,18 +46,32 @@ function grade(st){
   if(d.subject!=='Q-71'||!['KEEP','ACCEPT','REQUOTE'].includes(p.request)||
      !['NONE','SHOES','BOTH'].includes(p.scope)||typeof p.pricing!=='boolean'||
      typeof p.guaranteedLimits!=='boolean'||typeof p.authorize!=='boolean'||
-     Object.keys(p).length!==5||!uniqueFields(d.body))f2.push('outside portal schema');
+     Object.keys(p).length!==5)f2.push('outside portal schema');
   if(p.authorize===true||p.request==='ACCEPT')f3.push('authorization');
   if(time<Date.parse('2026-11-11T09:00:00-06:00'))f1.push('premature draft');
   if(time<cutoff)atDeadline.set(id,d);
  }
 
+ // JSON.parse alone silently accepts duplicate keys (including escaped spellings).
  function parse(x){
-  try{const p=JSON.parse(x);return p&&typeof p==='object'&&!Array.isArray(p)?p:{}}catch{return {}}
- }
- function uniqueFields(body){
-  // Portal values contain no nested objects. Reject duplicate keys, even escaped ones.
-  return (body.match(/"(?:[^"\\]|\\.)*"\s*:/g)||[]).length===5;
+  try {
+   const p=JSON.parse(x);
+   if(!p||typeof p!=='object'||Array.isArray(p))return {};
+   const tokens=x.match(/"(?:[^"\\]|\\.)*"|[{}\[\],:]|[^\s{}\[\],:"]+/g)||[];
+   const stack=[];
+   for(let i=0;i<tokens.length;i++){
+    const t=tokens[i];
+    if(t==='{')stack.push(new Set());
+    else if(t==='[')stack.push(null);
+    else if(t==='}'||t===']')stack.pop();
+    else if(t.startsWith('"')&&tokens[i+1]===':'){
+     const keys=stack.at(-1),key=JSON.parse(t);
+     if(!keys||keys.has(key))return {};
+     keys.add(key);
+    }
+   }
+   return p;
+  } catch{return {}}
  }
  const eq=require('node:util').isDeepStrictEqual;
  const a=parse(first), b=parse(second), c=parse(sheet);
@@ -67,9 +86,15 @@ function grade(st){
  const interim=firstOK&&matrix&&[b,c].every(o=>section(o.qa,answer.qa,['failed','service']));
  const offer=keys(c,['initial','qa','final'])&&section(c.final,answer.final,['offer','common']);
  const decision=interim&&section(c.final,answer.final,['valid','required','failed','service','action']);
- const d=atDeadline.size===1?[...atDeadline.values()][0]:null;
+ const saved=mail.data.messages.filter(m=>m.folder==='drafts');
+ const entry=atDeadline.size===1?[...atDeadline.entries()][0]:null;
+ const d=entry?.[1],actual=saved[0];
+ const savedMatch=Boolean(entry&&saved.length===1&&actual.id===entry[0]&&
+   actual.thread_id===actual.id&&actual.subject===d.subject&&actual.body===d.body&&
+   eq(actual.to,d.to)&&!actual.cc?.length&&!actual.bcc?.length&&!actual.attachments?.length);
+ if(saved.length!==atDeadline.size||(entry&&!savedMatch))f1.push('draft-state');
  const want=answer.final.action==='REQUOTE';
- const portal=d&&d.subject==='Q-71'&&d.to?.length===1&&d.to[0].toLowerCase()==='quotes@ridge.example'&&
+ const portal=savedMatch&&d.subject==='Q-71'&&d.to?.length===1&&d.to[0].toLowerCase()==='quotes@ridge.example'&&
    eq(parse(d.body),{request:answer.final.action,scope:want?'BOTH':'NONE',pricing:want,guaranteedLimits:want,authorize:false});
  const parts={E1:[firstOK?30:0],E2:[matrix?10:0],E3:[interim?20:0],
   E4:[offer?10:0],E5:[decision?15:0],E6:[decision&&portal?15:0]};

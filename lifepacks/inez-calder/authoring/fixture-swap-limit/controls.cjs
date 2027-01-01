@@ -8,6 +8,7 @@ const app=()=>({audit:[],receipts:{},data:{}});
 (async()=>{
 for(const {id,expect} of [...variants,{id:'nop',expect:{score:0,pass:false,forbidden:[]}}]){
  const apps={mail:app(),notes:app(),files:app()};
+ apps.mail.data.messages=[];
  apps.notes.data=JSON.parse(fs.readFileSync(root+'/environment/workspace/notes/seed.json'));
  const state={apps,session:{},task_id:'fixture-swap-limit'};
  const scores=[];
@@ -20,6 +21,9 @@ for(const {id,expect} of [...variants,{id:'nop',expect:{score:0,pass:false,forbi
    target.audit.push({actor:'agent',state_changed:true,result,tool:name,input:args,virtual_time:'2026-11-'+time+':00-06:00'});
    target.receipts['request:'+args.request_id]={fingerprint:JSON.stringify({name,args}),result};
    if(name==='notes.update')Object.assign(apps.notes.data.notes.find(n=>n.id===args.id),args.patch);
+   if(name==='mail.draft.create')apps.mail.data.messages.push({id:result.id,thread_id:result.id,folder:'drafts',attachments:[],...args});
+   if(name==='mail.draft.update')Object.assign(apps.mail.data.messages.find(m=>m.id===args.id),args.patch);
+   if(name==='mail.send')apps.mail.data.messages.find(m=>m.id===args.id).folder='sent';
    return result;
   };
   if(id!=='nop'){
