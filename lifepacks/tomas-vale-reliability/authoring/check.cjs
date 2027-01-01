@@ -61,6 +61,21 @@ async function trial(v,paired,edit) {
       a.audit.push({actor:'agent',state_changed:true,result:{status:'committed'},tool:name,input:{request_id:args.request_id},virtual_time:s.at});
       return {...result,status:'committed'};
     }
+    // Verify the evidence is independently discoverable by normal Mail search.
+    if(s.id==='s1') {
+      const thread=await call('mail.search',{query:'March changeover cover'});
+      const ids=thread.messages.map(m=>m.id);
+      for (const id of ['WO-1195','mar-six','reply']) assert(ids.includes(id),id);
+      for (const query of ['February procedure','September asset register','October reservation migration preview']) {
+        assert((await call('mail.search',{query})).messages.length>0,query);
+      }
+      const promise=(await call('mail.get',{id:'mar-six'})).message;
+      assert.equal(promise.from,'tomas@carton.example');
+      assert.equal(promise.folder,'sent');
+      const opening=(await call('mail.get',{id:'WO-1195'})).message;
+      assert(opening.body.includes('last H9') && opening.thread_id===promise.thread_id);
+      assert(promise.body.includes(paired?'stock reservation is cancelled':'borrowed drive physically returns to Stores'));
+    }
     if(v!=='nop') await run(s.id,v,async (name,args)=>{
       if(edit && name==='notes.update') args.patch.body=edit(s.id,args.patch.body);
       return call(name,args);
@@ -104,5 +119,6 @@ async function trial(v,paired,edit) {
   const pair=await trial('reference',true);
   assert.equal(pair.score,100);assert(pair.pass);
   assert(!(await trial('always-d',true)).pass);
-  console.log('Paired cancellation control passed. Always-D rejected.');
+  assert(!(await trial('mid-wrong',true)).pass);
+  console.log('Paired cancellation control passed. Always-D and wrong interim decisions rejected; historical Mail evidence discoverable.');
 })().catch(e=>{console.error(e);process.exitCode=1});

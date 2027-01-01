@@ -130,7 +130,7 @@ function grade(st) {
       rejects(last,'b',/belt|slot|travel|margin|419/) || rowRejects(sheets[3],'b'),
       decision(last,pick) && !decision(last,other) && price.test(last) && date.test(last) && reason],
     E5:[/\bs\b/.test(first) && /usable|support/.test(first) && /unknown|unclear|unconfirmed|unverified|pending|missing|await|unresolved|cannot|need/.test(first),
-      decision(second,'d') && /reserv|held/.test(second) && /cancel|migration/.test(third) && (decision(third,'c') || decision(third,'d'))],
+      decision(second,'d') && /reserv|held/.test(second) && /cancel|migration/.test(third) && decision(third,pick) && !decision(third,other)],
     E6:[supplier,reversal]
   };
   const expected = {}, forbidden = {};

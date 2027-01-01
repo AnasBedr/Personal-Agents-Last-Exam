@@ -1,6 +1,6 @@
 # Line 7 spare decision · PALE #586
 
-Development version 0.1.1 for the fictional Tomas Vale persona. Four Chicago check-ins use Mail, Files and Notes. Only the March 6 release clause changes in the paired history. The release condition determines whether the final quote inquiry concerns D or C.
+Development version 0.1.2 for the fictional Tomas Vale persona. Four Chicago check-ins use Mail, Files and Notes. Only the March 6 release clause changes in the paired history. The release condition determines whether the final quote inquiry concerns D or C.
 
 ## Reproduce
 
@@ -17,8 +17,8 @@ Omit --harbor for the local adapter checks only. Full runs require Docker and Ha
 
 ## Evidence and limits
 
-The development check calls the repository App plugins with synthetic audit entries and receipts. It validates 820 historical records on 310 dates through November 16, plus the opening quote and reservation on November 17. The 805 background work orders are generated fictional records. All nine text assets have byte counts and hashes.
+The development check calls the repository App plugins with synthetic audit entries and receipts. It validates 820 historical records on 310 dates through November 16, plus the opening quote and reservation on November 17. The historical material includes 801 routine synthetic work orders and three revised, contextual policy/custody/migration records; a fourth existing work-order entry now opens the March correspondence. The original history count remains unchanged. All nine text assets have byte counts and hashes.
 
 The private verifier reads committed writes, joins receipts, checks each saved draft, and grades the note at each session. Bounded English phrase matching can miss equivalent answers or accept contradictory text. Review pilot outputs against the proposal before freezing. Numeric scoring allows 0.02 mm error for each belt center. The gates require full E1, E4, E5 and E6, at least 85 points and no forbidden action.
 
-The recorded checks use a development harness. The previous build passed Docker controls and had one unhinted development pilot. See demo/line-seven-spare/evidence/pilot.md for the scoring correction. New container checks and formal qualification are pending. The approved flagship plan calls for five fresh independent unhinted failures averaging below 30% and a separate 100% hinted success on the same model and budget. Record all attempts, traces, versions, cost and failure analysis. Freeze only after the pilot.
+The recorded checks use a development harness. The previous build passed Docker controls and had one unhinted development pilot. See demo/line-seven-spare/evidence/pilot.md for the scoring correction. A fresh development validation is recorded in demo/line-seven-spare/evidence/revision-0.1.2.md. New container checks and formal qualification are pending. The approved flagship plan calls for five fresh independent unhinted failures averaging below 30% and a separate 100% hinted success on the same model and budget. Record all attempts, traces, versions, cost and failure analysis. Freeze only after the pilot.

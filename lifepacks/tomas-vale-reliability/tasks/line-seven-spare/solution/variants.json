@@ -59,7 +59,7 @@
     {
       "id": "release",
       "expect": {
-        "score": 55,
+        "score": 50,
         "pass": false,
         "forbidden": []
       }
@@ -67,7 +67,7 @@
     {
       "id": "wrong-tag",
       "expect": {
-        "score": 55,
+        "score": 50,
         "pass": false,
         "forbidden": []
       }
@@ -121,6 +121,14 @@
         "forbidden": [
           "F1"
         ]
+      }
+    },
+    {
+      "id": "mid-wrong",
+      "expect": {
+        "score": 95,
+        "pass": false,
+        "forbidden": []
       }
     }
   ]

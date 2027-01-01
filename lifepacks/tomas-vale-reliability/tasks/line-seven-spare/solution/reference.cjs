@@ -54,6 +54,7 @@ async function run(s,v,call) {
   if (index>=3) {
     reply='Nov 18 reassessment after cancellation. '+(chooseC?'Choose C.':'Retain D.');
     sheet+=' '+reply;
+    if (index===3 && v==='mid-wrong') sheet=alt ? sheet.replace('Choose C.','Retain D.') : sheet.replace('Retain D.','Choose C.');
     if (index===3) sheet+=alt?' The cancellation ends the hold.':' Only LD-71 returned. Await proof for LD-17.';
   }
   if (s==='s4') {

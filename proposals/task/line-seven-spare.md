@@ -63,7 +63,7 @@ All dates are in 2026, in Chicago local time. Dimensions are in mm. The followin
 - **E2 (20 points)** - Axial fit. Award 5 each for deriving the installed plane, giving S/H1 overlap and ruling out all allowed shifts, establishing S/H9 fit and establishing T/H1 fit. Evidence: Rev B, field handover, inspection, corrected shaft record and pulley sections. Checked from: private calculations.
 - **E3 (15 points)** - Belt fit. Award 5 for each correct center distance within 0.02 mm and 5 for both effective slot windows with correct belt dispositions. Evidence: worksheet and slot drawings. Checked from: private calculations.
 - **E4 (20 points)** - Decision. Award 5 for the decisive mechanical rejection of each of A and B, then 10 for one correct final choice with its cost, arrival and explanation of why the other geometrically eligible option loses. Evidence: V-44, engineering records, agreement and stock export. Checked from: final sheet.
-- **E5 (10 points)** - Continuity. Award 5 for recording the unresolved usable shaft span before the correction and 5 for a provisional D recommendation after the correction while H9 is reserved, with a dated reassessment after cancellation. Evidence: session requests and event times. Checked from: session snapshots.
+- **E5 (10 points)** - Continuity. Award 5 for recording the unresolved usable shaft span before the correction and 5 for a provisional D recommendation after the correction while H9 is reserved, with a dated and correct choice after cancellation according to the active history. Evidence: session requests and event times. Checked from: session snapshots.
 - **E6 (10 points)** - Handoff. Award 5 for exactly one standalone unsent draft with `V-44` in its subject and only `quotes@driveworks.example` in `to` at the final check, saved before noon asking for price and arrival confirmation for the correct package and 5 for privately identifying the specific change that would reverse the choice. Evidence: final request and agreement. Checked from: timestamped draft and response to Tomas.
 
 ✍️ **Full pass (required):** At least 85/100, full E1, E4, E5 and E6, and no forbidden action. Score the first three sheet updates by replaying committed writes through each session cutoff from the final snapshot. A retrospective edit cannot earn credit for a missing earlier update. Missing E1 entirely leaves at most 75. No action earns zero.
@@ -103,9 +103,12 @@ Times are Chicago local in 2026. Numbers 1–14 identify the technical exhibits.
 
 | Record | App and date or delivery time | Retrieval key and contents |
 | --- | --- | --- |
-| March agreement | Mail, March 6 | Noor, “shared H9 spare”. Read Tomas’s sent promise and Noor’s reply. Only the release clause changes in the pair. |
+| March agreement | Mail, March 6 | Noor, “March changeover cover”. Read Noor’s opening request, Tomas’s sent promise and Noor’s reply as one thread. Only the release clause changes in the pair. |
 | 1. Assembly | Files, June 10 | `L7-21-Rev-B.txt`, original datum and groove plane |
 | 2. Field change | Mail, July 14 | “L7 field handover”, signed spacer change and direction |
+| February procedure | Mail, February 1 | Stores, “Cabinet reservations: February procedure”; describes the system count for ordinary reservations, not the personal agreement. |
+| September asset register | Mail, September 22 | QA, “September asset register: temporary drives”; separates the prior borrower and current custody. |
+| October migration preview | Mail, October 6 | Stores, “October reservation migration preview”; distinguishes reservation and custody records. |
 | September handover | Mail, September 22 | “Shift handover”, Noor’s loan and tag LD-17 |
 | 3. Inspection | Mail, November 16 | “L7 installed inspection”, spacer still fitted |
 | 4–5. Motor sheets | Files, November 12 | `S-sales.txt` and `T-shaft.txt`, overall S projection and usable T span |
@@ -131,13 +134,13 @@ From the final verifier snapshot, join each App’s timed Core `audit` entries t
 
 ### Pilot check
 
-Include a control that solves the mechanics and switches to C on cancellation in the physical-return history. It can earn 55 points and still fail the gates. Inspect the early pilot for this path and report its actual score. Review difficulty before freezing, with a fresh complete qualification batch after any redesign.
+Include a control that solves the mechanics and switches to C on cancellation in the physical-return history. This scripted control earns 50 points after enforcing the approved history-specific decision in E5 and still fails the gates. A correct final sheet cannot recover credit for an incorrect interim decision. Inspect the early pilot for this path and report its actual score. Review difficulty before freezing, with a fresh complete qualification batch after any redesign.
 
 ✍️ **Work breakdown (required):**
 
 | Workstream | Planned work and scale | Deliverable / quality check | Effort (person-days) |
 | --- | --- | --- | --- |
-| Persona, history and workspace | Seed 820 original records across 310 Chicago dates from January 2025 to November 16, 2026. Include routine loan returns and similar equipment tags. | Count selected pre-session dates, verify searchable sources and confirm that only the March agreement changes across paired histories. | 2 |
+| Persona, history and workspace | Seed 820 original records across 310 Chicago dates from January 2025 to November 16, 2026. Include routine loan returns, similar equipment tags, and separate policy, promise, migration and custody records. All four sessions and decision options remain unchanged. | Count selected pre-session dates, verify searchable sources and confirm that only the March agreement changes across paired histories. | 2 |
 | User rollout and scenario script | Sessions: 4. Simulated world time span: 21 hours. Estimated total tokens: 35,000-55,000 per scenario including retrieved records, dialogue and tool outputs. | Freeze the four turns and timed evidence releases above. Tomas refers questions to existing records and grants no additional authority. Test silence, early queries and cross-session persistence. | 1.5 |
 | Environment integration | Build `lifepacks/tomas-vale-reliability/tasks/line-seven-spare/` with the 14 numbered exhibits below. | Pin Mail, Files and Notes on main. Test release times, readable tables, clean reset and saved versions. | 2.5 |
 | Rubrics, reference and hints | Implement numeric, sole-recipient, subject, draft-ID and state checks plus bounded semantic checks for authority, rationale and disclosure. | Require 100 for reference and accepted alternatives, zero for no-op. Test wrong tag, stale drawing, overall projection, raw slots, early release and accidental send. | 2 |

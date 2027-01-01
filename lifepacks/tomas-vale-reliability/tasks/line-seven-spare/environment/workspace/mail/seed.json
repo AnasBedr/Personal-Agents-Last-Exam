@@ -8110,8 +8110,8 @@
       "to": [
         "tomas@carton.example"
       ],
-      "subject": "Loan return | WO-1180",
-      "body": "LD-12 from line 2 checked back into bay 1. Cabinet card updated. WO-1180",
+      "subject": "Cabinet reservations: February procedure",
+      "body": "For authorizations managed only through the Stores system, cancelling a cabinet reservation restores the unit to the available count. The old work-order receipt stays in the log. A separately agreed commitment is not recorded by this procedure. Please consult the line coordinators for exceptions.",
       "received_at": "2026-02-01T07:10:00-06:00",
       "folder": "inbox",
       "read": false,
@@ -8630,18 +8630,18 @@
     },
     {
       "id": "WO-1195",
-      "thread_id": "t-WO-1195",
+      "thread_id": "march",
       "account_id": "mail-tomas",
       "to": [
         "tomas@carton.example"
       ],
-      "subject": "Cabinet handoff | WO-1195",
-      "body": "Loan LD-27 cleared for line 1. Copy the updated card to bin 7. WO-1195",
+      "subject": "March changeover cover",
+      "body": "Hi Tomas, I can keep the current line running with the temporary drive through the delayed changeover. Could you keep the offset pulley, the last H9 in the shared cabinet, aside for us? Stores can alter its reservation independently of whatever arrangement we make. Thanks, Noor.",
       "received_at": "2026-03-06T07:10:00-06:00",
       "folder": "inbox",
       "read": false,
       "attachments": [],
-      "from": "stores@carton.example"
+      "from": "noor@carton.example"
     },
     {
       "id": "mar-six",
@@ -8650,8 +8650,8 @@
       "to": [
         "noor@carton.example"
       ],
-      "subject": "shared H9 spare",
-      "body": "Noor, I'll keep the last H9 for your line until your borrowed drive physically returns to Stores. You have my word.",
+      "subject": "Re: March changeover cover",
+      "body": "Noor, that works. I have spoken with purchasing about the two replacement options and we can leave the cabinet arrangement between us. For the offset pulley you mentioned, I will keep it for your line until your borrowed drive physically returns to Stores. You have my word. No need to reopen the purchase ticket.",
       "received_at": "2026-03-06T10:10:00-06:00",
       "folder": "sent",
       "read": true,
@@ -8666,8 +8666,8 @@
       "to": [
         "tomas@carton.example"
       ],
-      "subject": "Re: shared H9 spare",
-      "body": "Thanks, Tomas. That lets me cover the changeover.",
+      "subject": "Re: March changeover cover",
+      "body": "Thanks, Tomas. That lets me cover the changeover. The reservation record is just for Stores; our agreement is the one I will plan around.",
       "received_at": "2026-03-06T10:15:00-06:00",
       "folder": "inbox",
       "read": false,
@@ -11441,8 +11441,8 @@
       "to": [
         "tomas@carton.example"
       ],
-      "subject": "Inspection | WO-1287",
-      "body": "Line 4 guide rail stable over 37 minutes. Cleared the reminder. WO-1287",
+      "subject": "September asset register: temporary drives",
+      "body": "Asset handover reconciliation: LD-71 is the previous temporary drive from Noor’s area; after its transfer it is recorded against Pat. LD-17 was issued as Noor’s replacement. Please use the tag on the current handover rather than the historical borrower field.",
       "received_at": "2026-09-22T07:10:00-05:00",
       "folder": "inbox",
       "read": false,
@@ -11472,7 +11472,7 @@
         "tomas@carton.example"
       ],
       "subject": "Shift handover",
-      "body": "The borrowed drive on my line carries tag LD-17. Keep that number against my name in the cabinet log. Noor",
+      "body": "Morning handover: the temporary drive has been exchanged since the earlier cabinet log. My currently borrowed drive carries tag LD-17. The older LD-71 entry remains in the archive because it was transferred to Pat. No change to our March cabinet arrangement. Noor",
       "received_at": "2026-09-22T12:00:00-05:00",
       "folder": "inbox",
       "read": false,
@@ -11651,13 +11651,13 @@
       "to": [
         "tomas@carton.example"
       ],
-      "subject": "Inspection | WO-1603",
-      "body": "Line 9 feeder stable over 33 minutes. Cleared the reminder. WO-1603",
+      "subject": "October reservation migration preview",
+      "body": "The migration will recreate open reservations in the new stock system. Cancelled entries will show up as available even where paperwork is still being reconciled. This is a status report for the stock system; the custody record is maintained separately.",
       "received_at": "2026-10-06T11:35:00-05:00",
       "folder": "inbox",
       "read": false,
       "attachments": [],
-      "from": "qa@carton.example"
+      "from": "stores@carton.example"
     },
     {
       "id": "WO-1294",
