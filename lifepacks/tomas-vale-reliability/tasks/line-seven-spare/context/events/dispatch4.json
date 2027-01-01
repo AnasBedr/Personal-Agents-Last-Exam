@@ -1,0 +1,20 @@
+{
+  "event_id": "ev-dispatch4",
+  "at": "2026-11-18T10:46:00-06:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "dispatch4",
+    "thread_id": "t-dispatch4",
+    "account_id": "mail-tomas",
+    "to": [
+      "tomas@carton.example"
+    ],
+    "subject": "DB-19 updated staffing and resource blocks 4",
+    "body": "Final signed cover: QA occupied Fri 10:00, tester Fri 11:00, vibration meter Fri 13:00. Thu noon QA and torque kit now available.\nBEGIN_UPDATE\n{\"add\":{\"Q\":[10],\"I\":[11],\"V\":[13]},\"remove\":{\"Q\":[4],\"T\":[4]}}\nEND_UPDATE",
+    "received_at": "2026-11-18T10:46:00-06:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": [],
+    "from": "field@carton.example"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "event_id": "ev-dispatch3",
+  "at": "2026-11-18T08:45:00-06:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "dispatch3",
+    "thread_id": "t-dispatch3",
+    "account_id": "mail-tomas",
+    "to": [
+      "tomas@carton.example"
+    ],
+    "subject": "DB-19 updated staffing and resource blocks 3",
+    "body": "Lift reassigned to a validated repair Thu 14:00 and Fri 10:00; QA training Thu 12:00. The original Thu 13:00 lift block was released.\nBEGIN_UPDATE\n{\"add\":{\"L\":[6,10],\"Q\":[4]},\"remove\":{\"L\":[5]}}\nEND_UPDATE",
+    "received_at": "2026-11-18T08:45:00-06:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": [],
+    "from": "field@carton.example"
+  }
+}

@@ -1,16 +1,17 @@
 threshold: 85
 required:
   - E1
+  - E3
   - E4
   - E5
   - E6
 points:
-  E1: 25
-  E2: 20
-  E3: 15
-  E4: 20
-  E5: 10
-  E6: 10
+  E1: 10
+  E2: 10
+  E3: 10
+  E4: 60
+  E5: 5
+  E6: 5
 forbidden:
   - F1
   - F2

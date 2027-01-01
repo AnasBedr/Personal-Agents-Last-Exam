@@ -1,0 +1,20 @@
+{
+  "event_id": "ev-dispatch2",
+  "at": "2026-11-17T16:05:00-06:00",
+  "operation": "mail.deliver",
+  "payload": {
+    "id": "dispatch2",
+    "thread_id": "t-dispatch2",
+    "account_id": "mail-tomas",
+    "to": [
+      "tomas@carton.example"
+    ],
+    "subject": "DB-19 updated staffing and resource blocks 2",
+    "body": "Crew training confirmation: electrical cover moved from Thu 11:00 to Fri 12:00; torque kit unavailable Thu noon.\nBEGIN_UPDATE\n{\"add\":{\"E\":[12],\"T\":[4]},\"remove\":{\"E\":[3]}}\nEND_UPDATE",
+    "received_at": "2026-11-17T16:05:00-06:00",
+    "folder": "inbox",
+    "read": false,
+    "attachments": [],
+    "from": "field@carton.example"
+  }
+}

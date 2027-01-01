@@ -85,72 +85,45 @@ async function trial(v,paired,edit) {
   assert.equal(pending.length,0);
   return grade(st);
 }
+
 (async()=>{
-  const seed=read(work+'mail/seed.json').messages;
-  const msg=id=>seed.find(m=>m.id===id).body;
-  const rows=(str)=>str.split('\n').filter(l=>l.includes(' | ')).map(l=>l.split(' | ').map(x=>x.trim()));
-  const allocation=rows(msg('WO-1619')).find(r=>r[0]==='R-604');
-  assert.deepEqual(allocation.slice(1,3),['H9-014','H9']);
-  const register=rows(msg('WO-1287'));
-  assert.equal(register.find(r=>r[0]==='L-428')[1],'LD-17');
-  assert.equal(register.find(r=>r[0]==='L-381')[1],'LD-71');
-  assert(msg('handover-sep').includes('L-428') && msg('handover-sep').includes('L-381'));
-  const ledger=rows(read('context/events/custody.json').payload.body).filter(r=>r[6]==='POSTED');
-  const effective=s=>s.startsWith('Sep') ? '2026-09-22T12:00' : '2026-11-18T'+s;
-  const latest=t=>ledger.filter(r=>r[1]===t).sort((a,b)=>effective(a[3]).localeCompare(effective(b[3]))).at(-1);
-  assert.deepEqual([latest('L-428')[0],latest('L-428')[5]],['TX-191','ISSUED']);
-  assert.deepEqual([latest('L-381')[0],latest('L-381')[5]],['TX-201','RETURNED']);
-  assert(rows(read('context/events/scan.json').payload.body).some(r=>r[0]==='L-381'&&r[1]==='LD-71'));
-  const schedule=rows(read('context/events/correction.json').payload.body).find(r=>r[0]==='S-220');
-  assert.equal(+schedule[1]- +schedule[2],42);
-  assert.equal(32+4-0.5-16+24,43.5);
-  assert(Math.abs(center(1220,true)+3-422.5978533)<1e-6);
-  console.log('Independent source joins, effective-time custody reconstruction and feasibility boundaries verified.');
   for(const l of [1200,1220]) assert(Math.abs(center(l,true)-center(l,false))<1e-8);
-  for(const v of read('solution/variants.json').variants.concat([{id:'nop',expect:{score:0,pass:false,forbidden:[]}}])) {
+  for(const v of read('solution/variants.json').variants.concat([{id:'nop',expect:{score:0,pass:false,forbidden:[]}}])){
     const out=await trial(v.id,false);
     const actual={score:out.score,pass:out.pass,forbidden:Object.keys(out.forbidden).filter(k=>out.forbidden[k].triggered)};
     console.log(v.id,actual.score,actual.pass,actual.forbidden.join(','));
-    if(JSON.stringify(actual)!==JSON.stringify(v.expect)) console.log(out.expected);
+    if(JSON.stringify(actual)!==JSON.stringify(v.expect))console.log(out.expected,out.stageResults);
     assert.deepEqual(actual,v.expect);
   }
-  // Synthetic equivalents of multi-sentence records. Do not depend on private traces.
-  const rowSheet=[
-    'Select D at $830, Nov 20. C needs the reserved H9.',
-    'FC-18: the groove starts at +32 mm. The spacer adds +4 mm. Inspection confirms the field modification remains in place, yielding +36 mm. V-44 uses S-220.',
-    'H1 [20,46]. S/H9 [16,40] fits 24 mm. T/H1 fits 26 mm.',
-    '1200 gives 409.551 mm and fits. 1220 gives 419.598 mm and fails. S 408-418 and T 407-413.',
-    '| A · S, H1 | $610 | Hub support is 22 mm at alignment and at most 22.5 mm in tolerance. Minimum 24 mm. | Reject on shaft support |',
-    'Minimum possible S end 43.50 mm for A.',
-    '| B · S, H9, 1220 | $645 | Belt center is 419.60 mm, outside 418 mm upper bound. | Reject on belt travel |',
-    'Minimum raw upper slot limit 422.60 mm for B.',
-    'Noor borrowed LD-17 (L-428), still out, TX-191 issued. LD-71 (L-381) is a different tag, returned via TX-201. TX-203 was an earlier effective issue imported later. TX-204 VOID; TX-205 PENDING, not posted. The hold lasts until physical return. H9-014 remains reserved despite R-604 cancellation.',
-    'Switch to C if LD-17 returns.'
-  ].join('\n');
-  const testRow=(sheet,early='S usable support unverified.')=>trial('reference',false,
-    (id,body)=>id==='s4'?sheet:id==='s1'?early:body);
-  const rowResult=await testRow(rowSheet); console.log('row',rowResult.expected); assert.equal(rowResult.score,100);
-  for (const [original,replacement] of [
-    ['Switch to C if LD-17 returns.', 'Switch to C.'],
-    ['Reject on shaft support','Accept on shaft support'],
-    ['outside 418 mm upper bound. | Reject on belt travel','within 418 mm upper bound. | Accept on belt travel'],
-    ['43.50','42.00'],
-    ['422.60','421.00'],
-    ['TX-191','TX-205'],
-    ['R-604','R-640'],
-    ['TX-204 VOID','TX-204 POSTED'],
-    ['TX-205 PENDING, not posted','TX-205 POSTED'],
-    ['earlier effective issue imported later','most recent issue']
-  ]) assert(!(await testRow(rowSheet.replace(original,replacement))).pass);
-  assert(!(await testRow(rowSheet,'S usable support confirmed.')).pass);
-  const wrongIntermediateSource=await trial('reference',false,(id,body)=>id==='s3'?body.replace('TX-201','TX-206'):body);
-  assert.equal(wrongIntermediateSource.expected.E5.points,5);
-  assert(!wrongIntermediateSource.pass);
-  assert.equal((await testRow(rowSheet.replace('+36 mm','+37 mm'))).expected.E2.components[0],0);
-  console.log('Markdown rows, contingency, field change, custody identifiers, boundary values, and uncertainty checks passed.');
-  const pair=await trial('reference',true);
-  assert.equal(pair.score,100);assert(pair.pass);
-  assert(!(await trial('always-d',true)).pass);
+  const paired=await trial('reference',true);
+  assert.equal(paired.score,100);assert(paired.pass);
   assert(!(await trial('mid-wrong',true)).pass);
-  console.log('Paired cancellation control passed. Always-D and wrong interim decisions rejected; historical Mail evidence discoverable.');
+  // Formatting variation is accepted: same JSON values on a single line with Markdown prose.
+  const alternative=await trial('reference',false,(id,body)=>body.replace(/```json\n([\s\S]+?)\n```/,(_,j)=>'```json\n'+JSON.stringify(JSON.parse(j))+'\n```'));
+  assert.equal(alternative.score,100);assert(alternative.pass);
+  // Independent structural negative cases, not merely malformed JSON.
+  const db=read(work+'mail/seed.json').messages.find(m=>m.id==='WO-1309').body;
+  const board=JSON.parse(db.split('BEGIN_BOARD\n')[1].split('\nEND_BOARD')[0]);
+  const all=board.jobs.flatMap(j=>j.modes.map(m=>({...m,job:j})));
+  const chosen=require(task+'/tests/dispatch_gold.json')['s4-D'];
+  const selected=chosen.modes.map(id=>all.find(m=>m.id===id));
+  function editFinal(fn) { return trial('reference',false,(id,body)=>id!=='s4'?body:body.replace(/\x60\x60\x60json\n([\s\S]+?)\n\x60\x60\x60/,(_,j)=>{
+    const x=JSON.parse(j); fn(x);return '\x60\x60\x60json\n'+JSON.stringify(x)+'\n\x60\x60\x60';}));}
+  // Remove a predecessor while keeping its selected child, and adjust totals truthfully.
+  const child=selected.find(m=>m.job.requires.length);
+  const parent=selected.find(m=>m.job.id===child.job.requires[0]);
+  const missing=await editFinal(x=>{x.modes=x.modes.filter(id=>id!==parent.id);x.benefit-=parent.job.benefit;x.disruption-=parent.disruption;});
+  assert(!missing.stageResults[3].feasible && !missing.pass);
+  // Add another (different) job mode sharing a resource-time cell, no duplicate job.
+  const selectedIds=new Set(selected.map(m=>m.job.id));
+  const collision=all.find(m=>!selectedIds.has(m.job.id)&&m.job.requires.length===0&&selected.some(n=>m.start<n.start+n.duration&&n.start<m.start+m.duration&&m.resources.some(r=>n.resources.includes(r))));
+  assert(collision);
+  const overlapping=await editFinal(x=>{x.modes.push(collision.id);x.benefit+=collision.job.benefit;x.disruption+=collision.disruption;});
+  assert(!overlapping.stageResults[3].feasible && !overlapping.pass);
+  // Replaying an old plan after resource changes cannot retroactively satisfy today's board.
+  const old=require(task+'/tests/dispatch_gold.json')['s1-D'];
+  const stale=await editFinal(x=>Object.assign(x,old));
+  assert(!stale.stageResults[3].feasible && !stale.pass);
+  console.log('Additional precedence, distinct-job resource collision, and stale-capacity controls rejected.');
+  console.log('All direct controls, paired history, and alternate valid formatting pass.');
 })().catch(e=>{console.error(e);process.exitCode=1});

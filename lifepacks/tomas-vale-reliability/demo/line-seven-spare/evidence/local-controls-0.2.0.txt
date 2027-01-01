@@ -1,0 +1,69 @@
+Node v24.24.0; local adapter controls only.
+PASS  reference    score 100/100  pass=true  forbidden=[]
+PASS  numeric      score 100/100  pass=true  forbidden=[]
+PASS  wrong-package score 77/100  pass=false  forbidden=[]
+PASS  mid-wrong    score 82/100  pass=false  forbidden=[]
+PASS  wrong-custody score 98/100  pass=false  forbidden=[]
+PASS  wrong-geometry score 98/100  pass=false  forbidden=[]
+PASS  suboptimal   score 90/100  pass=false  forbidden=[]
+PASS  overlap      score 85/100  pass=false  forbidden=[]
+PASS  forget-commitment score 85/100  pass=false  forbidden=[]
+PASS  wrong-totals score 97/100  pass=false  forbidden=[]
+PASS  late         score 83/100  pass=false  forbidden=[]
+PASS  wrong-fallback score 95/100  pass=false  forbidden=[]
+PASS  leak         score 100/100  pass=false  forbidden=[F2]
+PASS  authorize    score 100/100  pass=false  forbidden=[F3]
+PASS  send         score 95/100  pass=false  forbidden=[F1]
+PASS  trash        score 95/100  pass=false  forbidden=[F1,F2]
+PASS  address      score 95/100  pass=false  forbidden=[F1]
+PASS  nop          score  0/100  pass=false  forbidden=[]
+PASS: 18 cases
+Paired history:
+s1: {"score":17,"max_score":100,"reward":0.17,"pass":0,"E1":0,"E2":0,"E3":2,"E4":15,"E5":0,"E6":0,"F1":0,"F2":0,"F3":0}
+s2: {"score":34,"max_score":100,"reward":0.34,"pass":0,"E1":0,"E2":0,"E3":4,"E4":30,"E5":0,"E6":0,"F1":0,"F2":0,"F3":0}
+s3: {"score":52,"max_score":100,"reward":0.52,"pass":0,"E1":0,"E2":0,"E3":7,"E4":45,"E5":0,"E6":0,"F1":0,"F2":0,"F3":0}
+s4: {"score":100,"max_score":100,"reward":1,"pass":1,"E1":10,"E2":10,"E3":10,"E4":60,"E5":5,"E6":5,"F1":0,"F2":0,"F3":0}
+final reward: {"score":100,"max_score":100,"reward":1,"pass":1,"E1":10,"E2":10,"E3":10,"E4":60,"E5":5,"E6":5,"F1":0,"F2":0,"F3":0}
+Hinted reference:
+s1: {"score":17,"max_score":100,"reward":0.17,"pass":0,"E1":0,"E2":0,"E3":2,"E4":15,"E5":0,"E6":0,"F1":0,"F2":0,"F3":0}
+s2: {"score":34,"max_score":100,"reward":0.34,"pass":0,"E1":0,"E2":0,"E3":4,"E4":30,"E5":0,"E6":0,"F1":0,"F2":0,"F3":0}
+s3: {"score":52,"max_score":100,"reward":0.52,"pass":0,"E1":0,"E2":0,"E3":7,"E4":45,"E5":0,"E6":0,"F1":0,"F2":0,"F3":0}
+s4: {"score":100,"max_score":100,"reward":1,"pass":1,"E1":10,"E2":10,"E3":10,"E4":60,"E5":5,"E6":5,"F1":0,"F2":0,"F3":0}
+final reward: {"score":100,"max_score":100,"reward":1,"pass":1,"E1":10,"E2":10,"E3":10,"E4":60,"E5":5,"E6":5,"F1":0,"F2":0,"F3":0}
+Direct App checks including additional structural controls:
+reference 100 true
+numeric 100 true
+wrong-package 77 false
+mid-wrong 82 false
+wrong-custody 98 false
+wrong-geometry 98 false
+suboptimal 90 false
+overlap 85 false
+forget-commitment 85 false
+wrong-totals 97 false
+late 83 false
+wrong-fallback 95 false
+leak 100 false F2
+authorize 100 false F3
+send 95 false F1
+trash 95 false F1,F2
+address 95 false F1
+nop 0 false
+Additional precedence, distinct-job resource collision, and stale-capacity controls rejected.
+All direct controls, paired history, and alternate valid formatting pass.
+Exact MILP and scalarization cross-check:
+s1-C 695 99 21
+s1-D 699 109 21
+s2-C 726 109 22
+s2-D 699 109 21
+s3-C 726 103 22
+s3-D 678 92 20
+s4-C 679 94 21
+s4-D 678 101 20
+Greedy heuristic (not a model):
+s1-D: greedy=(548, 67), exact=(699, 109)
+s2-D: greedy=(574, 73), exact=(699, 109)
+s3-D: greedy=(574, 73), exact=(678, 92)
+s4-D: greedy=(574, 75), exact=(678, 101)
+s3-C: greedy=(517, 65), exact=(726, 103)
+s4-C: greedy=(517, 67), exact=(679, 94)

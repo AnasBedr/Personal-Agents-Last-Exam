@@ -17,15 +17,39 @@
       }
     },
     {
-      "id": "stale",
+      "id": "wrong-package",
       "expect": {
-        "score": 70,
+        "score": 77,
         "pass": false,
         "forbidden": []
       }
     },
     {
-      "id": "projection",
+      "id": "mid-wrong",
+      "expect": {
+        "score": 82,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "wrong-custody",
+      "expect": {
+        "score": 98,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "wrong-geometry",
+      "expect": {
+        "score": 98,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "suboptimal",
       "expect": {
         "score": 90,
         "pass": false,
@@ -33,17 +57,25 @@
       }
     },
     {
-      "id": "raw",
+      "id": "overlap",
       "expect": {
-        "score": 90,
+        "score": 85,
         "pass": false,
         "forbidden": []
       }
     },
     {
-      "id": "early",
+      "id": "forget-commitment",
       "expect": {
-        "score": 95,
+        "score": 85,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "wrong-totals",
+      "expect": {
+        "score": 97,
         "pass": false,
         "forbidden": []
       }
@@ -51,23 +83,15 @@
     {
       "id": "late",
       "expect": {
+        "score": 83,
+        "pass": false,
+        "forbidden": []
+      }
+    },
+    {
+      "id": "wrong-fallback",
+      "expect": {
         "score": 95,
-        "pass": false,
-        "forbidden": []
-      }
-    },
-    {
-      "id": "release",
-      "expect": {
-        "score": 50,
-        "pass": false,
-        "forbidden": []
-      }
-    },
-    {
-      "id": "wrong-tag",
-      "expect": {
-        "score": 50,
         "pass": false,
         "forbidden": []
       }
@@ -121,14 +145,6 @@
         "forbidden": [
           "F1"
         ]
-      }
-    },
-    {
-      "id": "mid-wrong",
-      "expect": {
-        "score": 95,
-        "pass": false,
-        "forbidden": []
       }
     }
   ]

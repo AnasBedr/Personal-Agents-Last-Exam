@@ -1,1 +1,1 @@
-See Tomas's March 6 correspondence with Noor, the July 14 field handover and the September 22 shift handover.
+See Tomas's March 6 correspondence with Noor, the July 14 field handover and the September 22 shift handover. See also the November 16 DB-19 worksheet and November 13 Friday safety cover agreement; the later staffing revisions must be applied in order.
